@@ -15,6 +15,48 @@ window.STORE_CONFIG = {
 
 window.PRODUCTS = [
   {
+    "id": "sealed-30th-celebration-classic-collection-pack",
+    "category": "sealed",
+    "featured": true,
+    "isOneOfOne": false,
+    "stock": 11,
+    "price": 65.24,
+    "compareAtPrice": null,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704192_in_1000x1000.jpg",
+    "badge": {
+      "en": "30th Anniversary",
+      "es": "30.º Aniversario"
+    },
+    "title": {
+      "en": "30th Celebration Classic Collection Pack",
+      "es": "Sobre 30th Celebration Classic Collection"
+    },
+    "subtitle": {
+      "en": "Factory Sealed • 3 Etched Classic Cards",
+      "es": "Sellado de Fábrica • 3 Cartas Clásicas Etched"
+    },
+    "set": "30th Celebration",
+    "cardNumber": "PACK-3PK",
+    "language": {
+      "en": "English",
+      "es": "Inglés"
+    },
+    "grade": "SEALED",
+    "condition": {
+      "en": "Factory Sealed — Unweighed",
+      "es": "Sellado de Fábrica — Sin Pesar"
+    },
+    "certNumber": null,
+    "finish": {
+      "en": "Classic Collection Pack",
+      "es": "Sobre Classic Collection"
+    },
+    "description": {
+      "en": "Factory-sealed, unweighed 30th Celebration Classic Collection Pack containing 3 randomly selected specially etched classic reprints celebrating three decades of Pokémon TCG. Bubble-wrapped and shipped with rigid protection from San Diego, CA.",
+      "es": "Sobre original sellado de fábrica y sin pesar de 30th Celebration Classic Collection con 3 cartas clásicas con acabado etched conmemorando tres décadas de Pokémon TCG. Se envía protegido desde San Diego, CA."
+    }
+  },
+  {
     "id": "raw-white-flare-zebstrika-115-086",
     "category": "raw",
     "featured": true,
