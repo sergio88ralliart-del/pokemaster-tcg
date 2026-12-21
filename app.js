@@ -1,0 +1,930 @@
+(() => {
+  const I18N = {
+    en: {
+      announcement: "Free Insured USPS Shipping on US Orders $150+ • Ships Within 24–48 Hrs • 100% Authentic Guaranteed",
+      "nav.inventory": "Inventory",
+      "nav.standards": "Protection",
+      "nav.sell": "Sell / Trade",
+      "nav.reviews": "Reviews",
+      "nav.cart": "Cart",
+      "hero.eyebrow": "San Diego, CA Collectible Card Vault • Est. 2026",
+      "hero.title": "Built for Chasers. <span class=\"text-gradient\">Vaulted for Legends.</span>",
+      "hero.subtitle": "Curated Pokémon & collectible trading cards authenticated in-house, sleeved with archival care, and shipped fast from San Diego, California with full USPS tracking.",
+      "hero.ctaPrimary": "Shop Inventory",
+      "hero.ctaSecondary": "Sell or Trade Cards",
+      "hero.stat1": "Authenticity Verified",
+      "hero.stat2": "US Dispatch w/ Tracking",
+      "hero.stat3": "Collector Rating",
+      "hero.cardBadge": "Chase Card of the Week",
+      "hero.sampleNote": "* Sample placeholder artwork shown — easily swap in your real Pokémon card photos inside <code>data/products.js</code>.",
+      "btn.add": "Add",
+      "btn.view": "Details",
+      "btn.added": "In Cart",
+      "catalog.kicker": "LIVE VAULT INVENTORY",
+      "catalog.title": "Shop Featured Collectibles",
+      "filter.all": "All",
+      "filter.slabs": "Graded Slabs",
+      "filter.raw": "Raw Singles",
+      "filter.sealed": "Sealed Boxes",
+      "filter.bundles": "Vault Bundles",
+      "search.placeholder": "Search card, set, grade...",
+      "sort.featured": "Sort: Featured",
+      "sort.priceAsc": "Price: Low to High",
+      "sort.priceDesc": "Price: High to Low",
+      "standards.kicker": "COLLECTOR-FIRST STANDARDS",
+      "standards.title": "Why Collectors Buy From Us",
+      "standards.desc": "Every card and sealed box is handled like part of our own personal collection—zero shortcuts, zero surprises.",
+      "standards.c1.title": "100% Authentic Guaranteed",
+      "standards.c1.desc": "Light-test, texture, weight, and slab-seal inspection before anything gets listed. Full refund if anything is ever in doubt.",
+      "standards.c2.title": "Armor-Plated Packaging",
+      "standards.c2.desc": "Penny sleeve → Top loader → Team bag → Ding defenders → Bubble mailer or rigid box. No risky plain white envelopes on high-value cards.",
+      "standards.c3.title": "Fast US Insured Shipping",
+      "standards.c3.desc": "Dispatched from San Diego, CA within 24–48 business hours via USPS Ground Advantage or Priority Mail with tracking and optional signature over $250.",
+      "standards.c4.title": "Trusted US Checkout",
+      "standards.c4.desc": "Built to connect directly with Stripe, Apple Pay, Google Pay, and PayPal with transparent USD pricing and automatic state sales tax.",
+      "sell.kicker": "BUYLIST & TRADE-INS",
+      "sell.title": "Sell or Trade Your Cards for Top Value",
+      "sell.desc": "Looking to move raw singles, graded slabs, or sealed booster boxes? Submit your list for a fast quote within 24 hours.",
+      "sell.tier1Title": "Direct Cash Payout",
+      "sell.tier1Desc": "Via PayPal G&S, Venmo, or Zelle upon receipt",
+      "sell.tier2Title": "Store Trade Credit",
+      "sell.tier2Desc": "Extra +10% bonus toward anything in our vault",
+      "sell.formTitle": "Request a Free Quote",
+      "sell.name": "Your Name",
+      "sell.email": "Email",
+      "sell.card": "Card(s) / Sealed Item & Set",
+      "sell.condition": "Condition / Grade",
+      "sell.type": "Preference",
+      "sell.optTrade": "Trade Credit (85%)",
+      "sell.optCash": "Cash Payout (75%)",
+      "sell.notes": "Asking Price / Photo Link (optional)",
+      "sell.submit": "Submit Quote Request",
+      "reviews.kicker": "VERIFIED US BUYERS",
+      "reviews.title": "Trusted by Fellow Collectors",
+      "reviews.verified": "Verified Buyer",
+      "reviews.r1": "\"Slab arrived spotless in a fitted bag wrapped inside a sturdy box. Shipped from San Diego the next morning with tracking. Easily my new favorite vault.\"",
+      "reviews.r2": "\"Condition on the raw single was legitimately pack-fresh Near Mint — actually sending it off to grade. Great communication and honest photos.\"",
+      "reviews.r3": "\"Booster box shrink-wrap was immaculate with zero corner dings. Love that they take protection seriously instead of throwing it in a thin mailer.\"",
+      "drop.kicker": "EARLY ACCESS",
+      "drop.title": "Get Notified Before Weekly Vault Drops",
+      "drop.desc": "1-of-1 chase slabs and sealed restocks sell out fast. Join the list for early access emails—no spam.",
+      "drop.placeholder": "Enter your email address",
+      "drop.cta": "Join Drop List",
+      "footer.about": "Independent collectible trading card store based in San Diego, California. Every item is carefully inspected, securely packed, and shipped with tracking.",
+      "footer.shop": "Shop",
+      "footer.policies": "Store Policies (US)",
+      "footer.payments": "Accepted Payments",
+      "footer.taxNote": "Prices shown in USD. Applicable US state sales tax calculated at checkout.",
+      "footer.rights": "All rights reserved.",
+      "footer.disclaimer": "Independent retailer. Not affiliated with, endorsed by, or sponsored by Nintendo, Creatures Inc., GAME FREAK, or The Pokémon Company.",
+      "policy.shipping": "Shipping Policy",
+      "policy.returns": "Returns & Authenticity",
+      "policy.privacy": "Privacy Policy",
+      "policy.terms": "Terms of Service",
+      "cart.title": "Your Vault Cart",
+      "cart.subtotal": "Subtotal",
+      "cart.shipping": "Est. US Shipping",
+      "cart.estimatedTotal": "Estimated Total",
+      "cart.taxCaption": "US state sales tax (if applicable) is calculated at checkout.",
+      "cart.checkout": "Proceed to Checkout",
+      "cart.empty": "Your vault cart is empty. Browse slabs, singles, or sealed drops to get started.",
+      "checkout.badge": "DEMO CHECKOUT PREVIEW",
+      "checkout.title": "Complete Your Order",
+      "checkout.note": "UI prototype ready to connect to Stripe Checkout or Shopify Payments.",
+      "checkout.fullName": "Full Name",
+      "checkout.email": "Email for Tracking",
+      "checkout.address": "US Street Address",
+      "checkout.city": "City",
+      "checkout.state": "State",
+      "checkout.zip": "ZIP Code",
+      "checkout.payment": "Payment Method",
+      "checkout.placeOrder": "Simulate Order Placement"
+    },
+    es: {
+      announcement: "Envío USPS asegurado GRATIS en EE. UU. desde $150+ • Despacho en 24–48 hrs • 100% Autenticidad Garantizada",
+      "nav.inventory": "Inventario",
+      "nav.standards": "Protección",
+      "nav.sell": "Vender / Trade",
+      "nav.reviews": "Reseñas",
+      "nav.cart": "Carrito",
+      "hero.eyebrow": "Tienda de Cartas Coleccionables en San Diego, CA • Est. 2026",
+      "hero.title": "Hecha para Cazadores. <span class=\"text-gradient\">Guardada para Leyendas.</span>",
+      "hero.subtitle": "Cartas coleccionables y de Pokémon seleccionadas, verificadas en autenticidad, protegidas con materiales de archivo y enviadas rápido desde San Diego, California con rastreo USPS.",
+      "hero.ctaPrimary": "Ver Inventario",
+      "hero.ctaSecondary": "Vender o Intercambiar",
+      "hero.stat1": "Autenticidad Verificada",
+      "hero.stat2": "Envío EE. UU. con Rastreo",
+      "hero.stat3": "Calificación de Clientes",
+      "hero.cardBadge": "Carta Estrella de la Semana",
+      "hero.sampleNote": "* Imágenes de muestra — reemplaza fácilmente con tus fotos reales de Pokémon en <code>data/products.js</code>.",
+      "btn.add": "Agregar",
+      "btn.view": "Detalles",
+      "btn.added": "En carrito",
+      "catalog.kicker": "INVENTARIO EN VIVO",
+      "catalog.title": "Coleccionables Destacados",
+      "filter.all": "Todo",
+      "filter.slabs": "Slabs Graduados",
+      "filter.raw": "Cartas Sueltas",
+      "filter.sealed": "Cajas Selladas",
+      "filter.bundles": "Bundles Vault",
+      "search.placeholder": "Buscar carta, set, grado...",
+      "sort.featured": "Orden: Destacados",
+      "sort.priceAsc": "Precio: Menor a Mayor",
+      "sort.priceDesc": "Precio: Mayor a Menor",
+      "standards.kicker": "ESTÁNDARES DE COLECCIONISTA",
+      "standards.title": "Por qué nos compran coleccionistas",
+      "standards.desc": "Cada carta y caja sellada se cuida como parte de nuestra colección personal—sin atajos ni sorpresas.",
+      "standards.c1.title": "100% Autenticidad Garantizada",
+      "standards.c1.desc": "Revisión de luz, textura, peso y sello del slab antes de publicar. Reembolso total ante cualquier duda.",
+      "standards.c2.title": "Empaque Ultra Protegido",
+      "standards.c2.desc": "Penny sleeve → Top loader → Team bag → Refuerzos rígidos → Sobre acolchado o caja doble. Nada de sobres delgados riesgosos.",
+      "standards.c3.title": "Envío Rápido Asegurado en EE. UU.",
+      "standards.c3.desc": "Despacho desde San Diego, CA en 24–48 horas hábiles por USPS Ground Advantage o Priority Mail con rastreo y firma opcional desde $250.",
+      "standards.c4.title": "Pagos Seguros en EE. UU.",
+      "standards.c4.desc": "Lista para conectarse con Stripe, Apple Pay, Google Pay y PayPal en USD con cálculo de sales tax por estado.",
+      "sell.kicker": "COMPRA E INTERCAMBIOS",
+      "sell.title": "Vende o intercambia tus cartas al mejor valor",
+      "sell.desc": "¿Tienes cartas sueltas, slabs graduados o booster boxes selladas? Envíanos tu lista y recibe cotización en 24 horas.",
+      "sell.tier1Title": "Pago en Efectivo",
+      "sell.tier1Desc": "Vía PayPal G&S, Venmo o Zelle al recibir",
+      "sell.tier2Title": "Crédito en Tienda",
+      "sell.tier2Desc": "Bono extra de +10% para usar en nuestro inventario",
+      "sell.formTitle": "Solicita una Cotización Gratis",
+      "sell.name": "Tu Nombre",
+      "sell.email": "Correo Electrónico",
+      "sell.card": "Carta(s) / Sellado y Set",
+      "sell.condition": "Condición / Grado",
+      "sell.type": "Preferencia",
+      "sell.optTrade": "Crédito en Tienda (85%)",
+      "sell.optCash": "Pago en Efectivo (75%)",
+      "sell.notes": "Precio esperado / Link de fotos (opcional)",
+      "sell.submit": "Enviar Solicitud",
+      "reviews.kicker": "COMPRADORES VERIFICADOS EN EE. UU.",
+      "reviews.title": "La confianza de otros coleccionistas",
+      "reviews.verified": "Compra Verificada",
+      "reviews.r1": "\"El slab llegó impecable en bolsa protectora dentro de caja firme. Salió desde San Diego a la mañana siguiente con rastreo. Mi tienda favorita.\"",
+      "reviews.r2": "\"La carta suelta estaba realmente Near Mint recién salida del sobre — hasta la mandaré a graduar. Excelente comunicación y fotos honestas.\"",
+      "reviews.r3": "\"La envoltura de la booster box llegó intacta, sin golpes en las esquinas. Se nota que sí cuidan el envío.\"",
+      "drop.kicker": "ACCESO ANTICIPADO",
+      "drop.title": "Entérate antes de cada drop semanal",
+      "drop.desc": "Los slabs 1-de-1 y cajas selladas se agotan rápido. Únete para recibir alertas por correo—sin spam.",
+      "drop.placeholder": "Escribe tu correo electrónico",
+      "drop.cta": "Unirme a la Lista",
+      "footer.about": "Tienda independiente de cartas coleccionables ubicada en San Diego, California. Cada artículo es inspeccionado, empacado con protección y enviado con rastreo.",
+      "footer.shop": "Tienda",
+      "footer.policies": "Políticas (EE. UU.)",
+      "footer.payments": "Métodos de Pago",
+      "footer.taxNote": "Precios en USD. El sales tax estatal aplicable se calcula en el checkout.",
+      "footer.rights": "Todos los derechos reservados.",
+      "footer.disclaimer": "Vendedor independiente. No afiliado, respaldado ni patrocinado por Nintendo, Creatures Inc., GAME FREAK ni The Pokémon Company.",
+      "policy.shipping": "Política de Envío",
+      "policy.returns": "Devoluciones y Autenticidad",
+      "policy.privacy": "Política de Privacidad",
+      "policy.terms": "Términos de Servicio",
+      "cart.title": "Tu Carrito Vault",
+      "cart.subtotal": "Subtotal",
+      "cart.shipping": "Envío Est. EE. UU.",
+      "cart.estimatedTotal": "Total Estimado",
+      "cart.taxCaption": "El impuesto estatal (sales tax) de EE. UU. se calcula al finalizar la compra.",
+      "cart.checkout": "Ir al Checkout",
+      "cart.empty": "Tu carrito está vacío. Agrega slabs, cartas sueltas o cajas selladas para empezar.",
+      "checkout.badge": "VISTA PREVIA DE CHECKOUT (DEMO)",
+      "checkout.title": "Finaliza tu Pedido",
+      "checkout.note": "Prototipo listo para conectar con Stripe Checkout o Shopify Payments.",
+      "checkout.fullName": "Nombre Completo",
+      "checkout.email": "Correo para Rastreo",
+      "checkout.address": "Dirección en EE. UU.",
+      "checkout.city": "Ciudad",
+      "checkout.state": "Estado",
+      "checkout.zip": "Código ZIP",
+      "checkout.payment": "Método de Pago",
+      "checkout.placeOrder": "Simular Pedido"
+    }
+  };
+
+  const POLICIES = {
+    shipping: {
+      en: {
+        title: "Shipping Policy (United States)",
+        html: `
+          <p>All orders ship from <strong>San Diego, California</strong> within <strong>1–2 business days</strong> (Monday–Friday, excluding US holidays).</p>
+          <h4>US Shipping Rates</h4>
+          <p>• Orders under $150: $5.95 flat USPS Ground Advantage.<br>• Orders $150+: <strong>FREE insured USPS shipping</strong>.<br>• Orders $250+: Signature confirmation recommended and included on slabs.</p>
+          <h4>Packaging Standard</h4>
+          <p>Raw singles ship in penny sleeve, top loader, team bag, and rigid ding defenders inside a bubble mailer. Graded slabs and sealed booster boxes ship bubble-wrapped inside sturdy cardboard boxes.</p>
+        `
+      },
+      es: {
+        title: "Política de Envío (Estados Unidos)",
+        html: `
+          <p>Todos los pedidos se despachan desde <strong>San Diego, California</strong> en <strong>1–2 días hábiles</strong> (lunes a viernes, excluyendo feriados).</p>
+          <h4>Tarifas en EE. UU.</h4>
+          <p>• Pedidos menores a $150: $5.95 tarifa fija USPS Ground Advantage.<br>• Pedidos de $150+: <strong>Envío USPS asegurado GRATIS</strong>.<br>• Pedidos de $250+: Se incluye confirmación de firma para slabs.</p>
+          <h4>Protección de Empaque</h4>
+          <p>Las cartas sueltas se envían en penny sleeve, top loader, team bag y refuerzos rígidos dentro de sobre acolchado. Los slabs y cajas selladas van envueltos en burbuja dentro de caja resistente.</p>
+        `
+      }
+    },
+    returns: {
+      en: {
+        title: "Returns & Authenticity Guarantee",
+        html: `
+          <p>Due to the collectible nature of trading cards and sealed products, <strong>all sales on sealed boxes and ungraded singles are final</strong> once shipped, except in cases of damage in transit or authenticity concerns.</p>
+          <h4>100% Authenticity Guarantee</h4>
+          <p>If any item is ever proven non-authentic, contact <code>${window.STORE_CONFIG.supportEmail}</code> within 14 days of delivery for a full refund including return shipping.</p>
+          <h4>Transit Damage</h4>
+          <p>Please record a quick unboxing clip for high-value sealed orders and report any USPS damage within 48 hours of delivery so we can file a claim promptly.</p>
+        `
+      },
+      es: {
+        title: "Devoluciones y Garantía de Autenticidad",
+        html: `
+          <p>Por la naturaleza de las cartas coleccionables y productos sellados, <strong>todas las ventas de cajas selladas y cartas sueltas son finales</strong> una vez enviadas, salvo daño en tránsito o dudas de autenticidad.</p>
+          <h4>Garantía de Autenticidad 100%</h4>
+          <p>Si algún artículo resultara no auténtico, contáctanos en <code>${window.STORE_CONFIG.supportEmail}</code> dentro de los 14 días posteriores a la entrega para reembolso total.</p>
+          <h4>Daños en Envío</h4>
+          <p>Recomendamos grabar video al abrir pedidos de alto valor y reportar cualquier daño dentro de 48 horas tras la entrega.</p>
+        `
+      }
+    },
+    privacy: {
+      en: {
+        title: "Privacy Policy (Starter Template)",
+        html: `
+          <p>We collect only the information needed to fulfill orders, send tracking updates, respond to buylist quotes, and deliver optional drop alerts you subscribe to.</p>
+          <h4>Payments</h4>
+          <p>When live checkout is connected (Stripe / Shopify / PayPal), payment details are processed directly by PCI-compliant providers and never stored on this site.</p>
+          <h4>Data Rights</h4>
+          <p>We never sell personal information. To update or delete your contact details (including CCPA/CPRA requests for California residents), email <code>${window.STORE_CONFIG.supportEmail}</code>.</p>
+        `
+      },
+      es: {
+        title: "Política de Privacidad (Plantilla Base)",
+        html: `
+          <p>Recopilamos solo los datos necesarios para procesar pedidos, enviar números de rastreo, responder cotizaciones y enviar alertas opcionales de drops.</p>
+          <h4>Pagos</h4>
+          <p>Al conectar el checkout real (Stripe / Shopify / PayPal), los datos de tarjeta son procesados por proveedores certificados PCI y nunca se guardan en este sitio.</p>
+          <h4>Tus Derechos</h4>
+          <p>No vendemos información personal. Para solicitudes de eliminación o acceso (incluyendo CCPA en California), escribe a <code>${window.STORE_CONFIG.supportEmail}</code>.</p>
+        `
+      }
+    },
+    terms: {
+      en: {
+        title: "Terms of Service (Starter Template)",
+        html: `
+          <p>By placing an order with ${window.STORE_CONFIG.brandName}${window.STORE_CONFIG.brandSuffix}, you agree that market prices on collectibles fluctuate and orders are confirmed at the USD price shown at checkout.</p>
+          <h4>1-of-1 Inventory</h4>
+          <p>Single cards and graded slabs are unique items. If two buyers complete checkout simultaneously, the earlier timestamp is honored and the second receives an immediate full refund.</p>
+          <h4>Taxes</h4>
+          <p>Applicable US state and local sales tax is calculated at checkout where required by law.</p>
+        `
+      },
+      es: {
+        title: "Términos de Servicio (Plantilla Base)",
+        html: `
+          <p>Al realizar un pedido en ${window.STORE_CONFIG.brandName}${window.STORE_CONFIG.brandSuffix}, aceptas que los precios del mercado coleccionable fluctúan y se confirman al monto USD mostrado en el checkout.</p>
+          <h4>Inventario Único (1-de-1)</h4>
+          <p>Las cartas sueltas y slabs graduados son piezas únicas. En caso de compra simultánea, se respeta el primer pedido y se reembolsa de inmediato el segundo.</p>
+          <h4>Impuestos</h4>
+          <p>El sales tax estatal o local aplicable en EE. UU. se calcula al finalizar la compra cuando corresponda por ley.</p>
+        `
+      }
+    }
+  };
+
+  const state = {
+    lang: localStorage.getItem("pokemaster_tcg_lang") || "en",
+    category: "all",
+    search: "",
+    sort: "featured",
+    cart: loadCart()
+  };
+
+  function loadCart() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pokemaster_tcg_cart") || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCart() {
+    localStorage.setItem("pokemaster_tcg_cart", JSON.stringify(state.cart));
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  }
+
+  function formatUSD(amount) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    }).format(amount);
+  }
+
+  function getProduct(id) {
+    return window.PRODUCTS.find((p) => p.id === id);
+  }
+
+  function showToast(msg) {
+    const region = document.getElementById("toastRegion");
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = msg;
+    region.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transition = "opacity 0.25s ease";
+      setTimeout(() => toast.remove(), 260);
+    }, 2400);
+  }
+
+  function applyTranslations() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      el.innerHTML = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+    });
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+    });
+    renderProducts();
+    renderCart();
+  }
+
+  function getFilteredProducts() {
+    const q = state.search.trim().toLowerCase();
+    const list = window.PRODUCTS.filter((p) => {
+      const matchCat = state.category === "all" || p.category === state.category;
+      const hay = [
+        p.title.en, p.title.es, p.subtitle.en, p.subtitle.es,
+        p.set, p.grade, p.cardNumber, p.language.en, p.language.es
+      ].join(" ").toLowerCase();
+      return matchCat && (!q || hay.includes(q));
+    });
+
+    if (state.sort === "price-asc") {
+      list.sort((a, b) => a.price - b.price);
+    } else if (state.sort === "price-desc") {
+      list.sort((a, b) => b.price - a.price);
+    } else {
+      list.sort((a, b) => Number(b.featured) - Number(a.featured));
+    }
+    return list;
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    const countEl = document.getElementById("catalogCount");
+    const items = getFilteredProducts();
+
+    countEl.textContent = state.lang === "es"
+      ? `${items.length} artículo${items.length === 1 ? "" : "s"} disponible${items.length === 1 ? "" : "s"}`
+      : `${items.length} item${items.length === 1 ? "" : "s"} available`;
+
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty-state">${state.lang === "es"
+        ? "No encontramos cartas con ese filtro. Prueba otra búsqueda."
+        : "No collectibles match your filter. Try another search term."}</div>`;
+      return;
+    }
+
+    grid.innerHTML = items.map((p) => {
+      const inCart = state.cart.find((c) => c.id === p.id);
+      const locked = p.isOneOfOne && inCart;
+      const stockLabel = p.isOneOfOne
+        ? "1 of 1"
+        : (state.lang === "es" ? `${p.stock} disp.` : `${p.stock} left`);
+
+      return `
+        <article class="product-card">
+          <div class="product-media" data-quick-view="${p.id}" role="button" tabindex="0" aria-label="View ${p.title[state.lang]}">
+            <div class="card-badges">
+              <span class="badge badge-grade">${p.badge[state.lang]}</span>
+              <span class="badge badge-stock">${stockLabel}</span>
+            </div>
+            <img src="${p.image}" alt="${p.title[state.lang]}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <span class="product-set">${p.set} • ${p.cardNumber}</span>
+            <h3 class="product-title">${p.title[state.lang]}</h3>
+            <p class="product-sub">${p.subtitle[state.lang]}</p>
+            <div class="product-footer">
+              <div class="price-stack">
+                <span class="price-current">${formatUSD(p.price)}</span>
+                ${p.compareAtPrice ? `<span class="price-compare">${formatUSD(p.compareAtPrice)}</span>` : ""}
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary btn-sm" data-quick-view="${p.id}">${t("btn.view")}</button>
+                <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" ${locked ? "disabled" : ""}>
+                  ${locked ? t("btn.added") : t("btn.add")}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function addToCart(id) {
+    const product = getProduct(id);
+    if (!product) return;
+
+    const existing = state.cart.find((item) => item.id === id);
+    if (existing) {
+      if (product.isOneOfOne) {
+        showToast(state.lang === "es" ? "Pieza única (1 de 1) ya está en tu carrito." : "This 1-of-1 collectible is already in your cart.");
+        openCart();
+        return;
+      }
+      if (existing.qty >= product.stock) {
+        showToast(state.lang === "es" ? "Alcanzaste el stock disponible." : "Maximum available stock reached.");
+        return;
+      }
+      existing.qty += 1;
+    } else {
+      state.cart.push({ id, qty: 1 });
+    }
+
+    saveCart();
+    renderProducts();
+    renderCart();
+    showToast(state.lang === "es"
+      ? `Agregado: ${product.title.es}`
+      : `Added: ${product.title.en}`);
+  }
+
+  function updateQty(id, delta) {
+    const product = getProduct(id);
+    const entry = state.cart.find((c) => c.id === id);
+    if (!product || !entry) return;
+
+    const next = entry.qty + delta;
+    if (next <= 0) {
+      state.cart = state.cart.filter((c) => c.id !== id);
+    } else if (next <= product.stock) {
+      entry.qty = next;
+    }
+    saveCart();
+    renderProducts();
+    renderCart();
+  }
+
+  function removeItem(id) {
+    state.cart = state.cart.filter((c) => c.id !== id);
+    saveCart();
+    renderProducts();
+    renderCart();
+  }
+
+  function getTotals() {
+    const subtotal = state.cart.reduce((sum, item) => {
+      const p = getProduct(item.id);
+      return sum + (p ? p.price * item.qty : 0);
+    }, 0);
+    const threshold = window.STORE_CONFIG.freeShippingThreshold;
+    const shipping = subtotal === 0 ? 0 : (subtotal >= threshold ? 0 : window.STORE_CONFIG.flatShippingRate);
+    return { subtotal, shipping, total: subtotal + shipping, threshold };
+  }
+
+  function renderCart() {
+    const count = state.cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById("cartCount").textContent = count;
+
+    const itemsWrap = document.getElementById("cartItems");
+    const footer = document.getElementById("cartFooter");
+    const { subtotal, shipping, total, threshold } = getTotals();
+
+    const pct = Math.min(100, (subtotal / threshold) * 100);
+    document.getElementById("shippingProgressBar").style.width = `${pct}%`;
+
+    const remaining = Math.max(0, threshold - subtotal);
+    const progressText = document.getElementById("shippingProgressText");
+    if (subtotal >= threshold) {
+      progressText.innerHTML = state.lang === "es"
+        ? "🎉 <strong>¡Desbloqueaste envío USPS asegurado GRATIS!</strong>"
+        : "🎉 <strong>You unlocked FREE Insured US Shipping!</strong>";
+    } else {
+      progressText.innerHTML = state.lang === "es"
+        ? `Agrega <strong>${formatUSD(remaining)}</strong> más para envío gratis en EE. UU.`
+        : `Add <strong>${formatUSD(remaining)}</strong> more for FREE insured US shipping.`;
+    }
+
+    if (!state.cart.length) {
+      itemsWrap.innerHTML = `<div class="cart-empty">${t("cart.empty")}</div>`;
+      footer.style.opacity = "0.6";
+      document.getElementById("checkoutBtn").disabled = true;
+    } else {
+      footer.style.opacity = "1";
+      document.getElementById("checkoutBtn").disabled = false;
+      itemsWrap.innerHTML = state.cart.map((entry) => {
+        const p = getProduct(entry.id);
+        if (!p) return "";
+        return `
+          <div class="cart-item">
+            <img src="${p.image}" alt="${p.title[state.lang]}" />
+            <div class="cart-item-info">
+              <div class="cart-item-top">
+                <span class="cart-item-title">${p.title[state.lang]}</span>
+                <button type="button" class="cart-remove" data-remove-id="${p.id}" aria-label="Remove">&times;</button>
+              </div>
+              <span class="cart-item-meta">${p.grade} • ${p.language[state.lang]}</span>
+              <div class="cart-item-bottom">
+                <div class="qty-control">
+                  <button type="button" data-qty-id="${p.id}" data-delta="-1" aria-label="Decrease">−</button>
+                  <span>${entry.qty}</span>
+                  <button type="button" data-qty-id="${p.id}" data-delta="1" aria-label="Increase" ${entry.qty >= p.stock ? "disabled" : ""}>+</button>
+                </div>
+                <strong class="mono">${formatUSD(p.price * entry.qty)}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("cartSubtotal").textContent = formatUSD(subtotal);
+    document.getElementById("cartShipping").textContent = subtotal === 0
+      ? "$0.00"
+      : (shipping === 0 ? (state.lang === "es" ? "GRATIS" : "FREE") : formatUSD(shipping));
+    document.getElementById("cartTotal").textContent = formatUSD(total);
+  }
+
+  function openCart() {
+    document.getElementById("cartDrawer").classList.add("open");
+    document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
+    document.getElementById("cartBackdrop").hidden = false;
+  }
+
+  function closeCart() {
+    document.getElementById("cartDrawer").classList.remove("open");
+    document.getElementById("cartDrawer").setAttribute("aria-hidden", "true");
+    document.getElementById("cartBackdrop").hidden = true;
+  }
+
+  function openQuickView(id) {
+    const p = getProduct(id);
+    if (!p) return;
+    const inCart = state.cart.find((c) => c.id === p.id);
+    const locked = p.isOneOfOne && inCart;
+    const L = state.lang;
+
+    const specs = [
+      { k: L === "es" ? "Set / Expansión" : "Set", v: p.set },
+      { k: L === "es" ? "Número / SKU" : "Card # / SKU", v: p.cardNumber },
+      { k: L === "es" ? "Idioma" : "Language", v: p.language[L] },
+      { k: L === "es" ? "Condición" : "Condition", v: p.condition[L] },
+      { k: L === "es" ? "Acabado" : "Finish", v: p.finish[L] },
+      {
+        k: L === "es" ? "Certificación" : "Cert #",
+        v: p.certNumber ? `#${p.certNumber} ✓` : (L === "es" ? "Inspeccionado en tienda" : "In-house Verified")
+      }
+    ];
+
+    document.getElementById("productModalContent").innerHTML = `
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img src="${p.image}" alt="${p.title[L]}" />
+        </div>
+        <div class="qv-details">
+          <span class="eyebrow-mini">${p.badge[L]} • ${p.isOneOfOne ? "1 OF 1" : `${p.stock} IN STOCK`}</span>
+          <h2 id="modalProductTitle">${p.title[L]}</h2>
+          <p class="product-sub">${p.subtitle[L]}</p>
+          <p class="qv-desc">${p.description[L]}</p>
+
+          <div class="spec-table">
+            ${specs.map((s) => `<div class="spec-cell"><small>${s.k}</small><strong>${s.v}</strong></div>`).join("")}
+          </div>
+
+          <div class="qv-price-row">
+            <div class="price-stack">
+              <span class="price-current" style="font-size:1.45rem">${formatUSD(p.price)}</span>
+              ${p.compareAtPrice ? `<span class="price-compare">${formatUSD(p.compareAtPrice)}</span>` : ""}
+            </div>
+            <button type="button" class="btn btn-primary" id="qvAddBtn" ${locked ? "disabled" : ""}>
+              ${locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart")}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("productModalBackdrop").hidden = false;
+    document.getElementById("qvAddBtn").addEventListener("click", () => {
+      addToCart(p.id);
+      document.getElementById("productModalBackdrop").hidden = true;
+      openCart();
+    });
+  }
+
+  function renderCheckoutSummary() {
+    const select = document.getElementById("checkoutState");
+    const opt = select.options[select.selectedIndex];
+    const taxRate = parseFloat(opt.dataset.tax || "0");
+    const { subtotal, shipping } = getTotals();
+    const estTax = subtotal * taxRate;
+    const grand = subtotal + shipping + estTax;
+
+    document.getElementById("checkoutSummary").innerHTML = `
+      <div class="summary-row"><span>${t("cart.subtotal")}</span><span class="mono">${formatUSD(subtotal)}</span></div>
+      <div class="summary-row"><span>${t("cart.shipping")}</span><span class="mono">${shipping === 0 ? "FREE" : formatUSD(shipping)}</span></div>
+      <div class="summary-row"><span>Est. ${opt.value} Sales Tax (${(taxRate * 100).toFixed(2)}%)</span><span class="mono">${formatUSD(estTax)}</span></div>
+      <div class="summary-row total-row" style="margin-bottom:0"><strong>Total (USD)</strong><strong class="mono">${formatUSD(grand)}</strong></div>
+    `;
+  }
+
+  function openCheckout() {
+    closeCart();
+    document.getElementById("checkoutForm").hidden = false;
+    document.getElementById("checkoutSuccess").hidden = true;
+    renderCheckoutSummary();
+    document.getElementById("checkoutModalBackdrop").hidden = false;
+  }
+
+  function openPolicy(key) {
+    const entry = POLICIES[key];
+    if (!entry) return;
+    const data = entry[state.lang];
+    document.getElementById("policyModalTitle").textContent = data.title;
+    document.getElementById("policyModalBody").innerHTML = data.html;
+    document.getElementById("policyModalBackdrop").hidden = false;
+  }
+
+  function setupHoloTilt() {
+    const stage = document.querySelector("[data-tilt]");
+    if (!stage) return;
+    const card = stage.querySelector(".holo-card-frame");
+    stage.addEventListener("pointermove", (e) => {
+      const rect = stage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - y) * 14;
+      const ry = (x - 0.5) * 16;
+      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+      card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+    });
+    stage.addEventListener("pointerleave", () => {
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  // Event Binding
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      localStorage.setItem("pokemaster_tcg_lang", state.lang);
+      applyTranslations();
+    });
+  });
+
+  document.querySelectorAll(".filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      state.category = pill.dataset.category;
+      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
+      renderProducts();
+    });
+  });
+
+  document.querySelectorAll("[data-jump-category]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const cat = link.dataset.jumpCategory;
+      state.category = cat;
+      document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p.dataset.category === cat));
+      renderProducts();
+    });
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("sortSelect").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("productGrid").addEventListener("click", (e) => {
+    const addBtn = e.target.closest("[data-add-id]");
+    if (addBtn) {
+      addToCart(addBtn.dataset.addId);
+      return;
+    }
+    const qv = e.target.closest("[data-quick-view]");
+    if (qv) {
+      openQuickView(qv.dataset.quickView);
+    }
+  });
+
+  document.getElementById("productGrid").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      const qv = e.target.closest("[data-quick-view]");
+      if (qv) {
+        e.preventDefault();
+        openQuickView(qv.dataset.quickView);
+      }
+    }
+  });
+
+  document.getElementById("heroQuickAdd").addEventListener("click", (e) => {
+    addToCart(e.currentTarget.dataset.productId);
+    openCart();
+  });
+
+  document.getElementById("cartOpenBtn").addEventListener("click", openCart);
+  document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
+  document.getElementById("cartBackdrop").addEventListener("click", closeCart);
+
+  document.getElementById("cartItems").addEventListener("click", (e) => {
+    const rem = e.target.closest("[data-remove-id]");
+    if (rem) {
+      removeItem(rem.dataset.removeId);
+      return;
+    }
+    const qtyBtn = e.target.closest("[data-qty-id]");
+    if (qtyBtn) {
+      updateQty(qtyBtn.dataset.qtyId, Number(qtyBtn.dataset.delta));
+    }
+  });
+
+  document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
+  document.getElementById("checkoutState").addEventListener("change", renderCheckoutSummary);
+
+  document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const orderNum = "PM-" + Math.floor(100000 + Math.random() * 900000);
+    state.cart = [];
+    saveCart();
+    renderProducts();
+    renderCart();
+    e.target.hidden = true;
+    const success = document.getElementById("checkoutSuccess");
+    success.hidden = false;
+    success.innerHTML = `
+      <div class="success-badge">✓</div>
+      <h3>${state.lang === "es" ? "¡Pedido de prueba recibido!" : "Demo Order Placed!"}</h3>
+      <p style="color:var(--text-muted)">${state.lang === "es"
+        ? `Referencia <strong class="mono">${orderNum}</strong>. No se realizó ningún cargo real. Conecta Stripe Checkout o Shopify Payments para cobrar en vivo.`
+        : `Order <strong class="mono">${orderNum}</strong>. No real charge was made. Connect Stripe Checkout or Shopify Payments to accept live US orders.`}</p>
+      <button type="button" class="btn btn-primary" id="doneOrderBtn" style="margin-top:1rem">${state.lang === "es" ? "Seguir explorando" : "Back to Store"}</button>
+    `;
+    document.getElementById("doneOrderBtn").addEventListener("click", () => {
+      document.getElementById("checkoutModalBackdrop").hidden = true;
+    });
+  });
+
+  async function submitToWeb3Forms(payload) {
+    const key = window.STORE_CONFIG.web3formsKey;
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        access_key: key,
+        from_name: `${window.STORE_CONFIG.brandName}${window.STORE_CONFIG.brandSuffix}`,
+        ...payload
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.message || "Submission failed");
+    }
+    return data;
+  }
+
+  document.getElementById("buylistForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const fb = document.getElementById("buylistFeedback");
+    const submitBtn = form.querySelector("button[type=\"submit\"]");
+    const formData = new FormData(form);
+
+    if (formData.get("botcheck")) return;
+
+    const item = String(formData.get("item") || "").trim();
+    const payoutValue = formData.get("payoutType");
+    const payoutLabel = payoutValue === "trade" ? "Trade Credit (85%)" : "Cash Payout (75%)";
+
+    fb.classList.remove("error");
+    fb.textContent = state.lang === "es" ? "Enviando solicitud..." : "Sending request...";
+    submitBtn.disabled = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = state.lang === "es" ? "Enviando..." : "Sending...";
+
+    try {
+      await submitToWeb3Forms({
+        subject: `[Pokemaster-TCG] Quote Request — ${item || "New Card"}`,
+        replyto: String(formData.get("email") || "").trim(),
+        Name: String(formData.get("name") || "").trim(),
+        Email: String(formData.get("email") || "").trim(),
+        "Card / Sealed Item": item,
+        "Condition / Grade": String(formData.get("condition") || ""),
+        "Payout Preference": payoutLabel,
+        "Asking Price / Photos": String(formData.get("notes") || "N/A").trim() || "N/A"
+      });
+      fb.textContent = state.lang === "es"
+        ? "✓ ¡Cotización enviada! La recibimos en supporttcg@pokemaster-tcg.com y te responderemos en 24 horas."
+        : "✓ Quote request sent! We received it at supporttcg@pokemaster-tcg.com and will reply within 24 hours.";
+      form.reset();
+      showToast(state.lang === "es" ? "Cotización enviada" : "Quote request sent");
+    } catch {
+      fb.classList.add("error");
+      fb.textContent = state.lang === "es"
+        ? `No se pudo enviar. Escríbenos directo a ${window.STORE_CONFIG.supportEmail}.`
+        : `Could not send right now. Email us directly at ${window.STORE_CONFIG.supportEmail}.`;
+      showToast(state.lang === "es" ? "Error al enviar" : "Submission error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+    }
+  });
+
+  document.getElementById("newsletterForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const fb = document.getElementById("newsletterFeedback");
+    const submitBtn = form.querySelector("button[type=\"submit\"]");
+    const formData = new FormData(form);
+
+    if (formData.get("botcheck")) return;
+
+    const email = String(formData.get("email") || "").trim();
+    fb.classList.remove("error");
+    fb.textContent = state.lang === "es" ? "Guardando..." : "Joining...";
+    submitBtn.disabled = true;
+
+    try {
+      await submitToWeb3Forms({
+        subject: "[Pokemaster-TCG] New Drop List Subscriber",
+        replyto: email,
+        Email: email,
+        List: "Weekly Vault Drops Early Access"
+      });
+      fb.textContent = state.lang === "es"
+        ? "✓ ¡Listo! Te avisaremos antes del próximo drop."
+        : "✓ You're on the early-access drop list!";
+      showToast(state.lang === "es" ? "Suscrito a la lista de drops" : "Joined drop list!");
+      form.reset();
+    } catch {
+      fb.classList.add("error");
+      fb.textContent = state.lang === "es"
+        ? `No se pudo registrar. Escríbenos a ${window.STORE_CONFIG.supportEmail}.`
+        : `Could not subscribe right now. Email ${window.STORE_CONFIG.supportEmail}.`;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.querySelectorAll("[data-policy]").forEach((btn) => {
+    btn.addEventListener("click", () => openPolicy(btn.dataset.policy));
+  });
+
+  // Modal close handlers
+  [
+    ["productModalBackdrop", "productModalClose"],
+    ["checkoutModalBackdrop", "checkoutModalClose"],
+    ["policyModalBackdrop", "policyModalClose"]
+  ].forEach(([backdropId, closeId]) => {
+    const bd = document.getElementById(backdropId);
+    document.getElementById(closeId).addEventListener("click", () => { bd.hidden = true; });
+    bd.addEventListener("click", (e) => { if (e.target === bd) bd.hidden = true; });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeCart();
+      document.getElementById("productModalBackdrop").hidden = true;
+      document.getElementById("checkoutModalBackdrop").hidden = true;
+      document.getElementById("policyModalBackdrop").hidden = true;
+    }
+  });
+
+  // Mobile Menu
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const mobileNav = document.getElementById("mobileNav");
+  mobileBtn.addEventListener("click", () => {
+    const open = mobileNav.classList.toggle("open");
+    mobileBtn.setAttribute("aria-expanded", String(open));
+  });
+  mobileNav.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      mobileNav.classList.remove("open");
+      mobileBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  setupHoloTilt();
+  applyTranslations();
+})();
