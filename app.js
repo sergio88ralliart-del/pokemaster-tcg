@@ -16,7 +16,9 @@
       "hero.stat2": "US Dispatch w/ Tracking",
       "hero.stat3": "Collector Rating",
       "hero.cardBadge": "Chase Card of the Week",
-      "hero.sampleNote": "* Sample placeholder artwork shown — easily swap in your real Pokémon card photos inside <code>data/products.js</code>.",
+      "anniv.badge": "30th Anniversary",
+      "anniv.title": "30 Years of Legends",
+      "anniv.desc": "Celebrating the iconic 30th Anniversary set — rare chases, sealed drops & vault-grade pulls.",
       "btn.add": "Add",
       "btn.view": "Details",
       "btn.added": "In Cart",
@@ -86,19 +88,25 @@
       "cart.shipping": "Est. US Shipping",
       "cart.estimatedTotal": "Estimated Total",
       "cart.taxCaption": "US state sales tax (if applicable) is calculated at checkout.",
-      "cart.checkout": "Proceed to Checkout",
+      "cart.checkout": "Reserve Order (24h Hold)",
       "cart.empty": "Your vault cart is empty. Browse slabs, singles, or sealed drops to get started.",
-      "checkout.badge": "DEMO CHECKOUT PREVIEW",
-      "checkout.title": "Complete Your Order",
-      "checkout.note": "UI prototype ready to connect to Stripe Checkout or Shopify Payments.",
+      "checkout.badge": "24-HOUR HOLD • NO CHARGE NOW",
+      "checkout.title": "Reserve Your Vault Order",
+      "checkout.note": "We'll hold your items for 24 hours and email confirmation & payment instructions from supporttcg@pokemaster-tcg.com.",
       "checkout.fullName": "Full Name",
-      "checkout.email": "Email for Tracking",
-      "checkout.address": "US Street Address",
+      "checkout.email": "Email for Confirmation",
+      "checkout.phone": "Phone / SMS (optional)",
+      "checkout.delivery": "Delivery Method",
+      "checkout.deliveryShip": "US Shipping (USPS)",
+      "checkout.deliveryPickup": "Local Pickup — San Diego",
+      "checkout.address": "US Street Address (for shipping quote)",
       "checkout.city": "City",
       "checkout.state": "State",
       "checkout.zip": "ZIP Code",
-      "checkout.payment": "Payment Method",
-      "checkout.placeOrder": "Simulate Order Placement"
+      "checkout.payment": "Preferred Payment Method (paid after confirmation)",
+      "checkout.payCash": "Cash (Pickup)",
+      "checkout.notesLabel": "Notes / Preferred Pickup Time (optional)",
+      "checkout.placeOrder": "Confirm 24-Hour Reservation"
     },
     es: {
       announcement: "Envío USPS asegurado GRATIS en EE. UU. desde $150+ • Despacho en 24–48 hrs • 100% Autenticidad Garantizada",
@@ -116,7 +124,9 @@
       "hero.stat2": "Envío EE. UU. con Rastreo",
       "hero.stat3": "Calificación de Clientes",
       "hero.cardBadge": "Carta Estrella de la Semana",
-      "hero.sampleNote": "* Imágenes de muestra — reemplaza fácilmente con tus fotos reales de Pokémon en <code>data/products.js</code>.",
+      "anniv.badge": "30.º Aniversario",
+      "anniv.title": "30 Años de Leyendas",
+      "anniv.desc": "Celebrando el icónico set del 30.º aniversario: cartas chase, cajas selladas y joyas para colección.",
       "btn.add": "Agregar",
       "btn.view": "Detalles",
       "btn.added": "En carrito",
@@ -186,19 +196,25 @@
       "cart.shipping": "Envío Est. EE. UU.",
       "cart.estimatedTotal": "Total Estimado",
       "cart.taxCaption": "El impuesto estatal (sales tax) de EE. UU. se calcula al finalizar la compra.",
-      "cart.checkout": "Ir al Checkout",
+      "cart.checkout": "Reservar Pedido (24 hrs)",
       "cart.empty": "Tu carrito está vacío. Agrega slabs, cartas sueltas o cajas selladas para empezar.",
-      "checkout.badge": "VISTA PREVIA DE CHECKOUT (DEMO)",
-      "checkout.title": "Finaliza tu Pedido",
-      "checkout.note": "Prototipo listo para conectar con Stripe Checkout o Shopify Payments.",
+      "checkout.badge": "RESERVA 24 HORAS • SIN COBRO AHORA",
+      "checkout.title": "Reserva tu Pedido Vault",
+      "checkout.note": "Apartamos tus artículos por 24 horas y te enviamos confirmación e instrucciones de pago desde supporttcg@pokemaster-tcg.com.",
       "checkout.fullName": "Nombre Completo",
-      "checkout.email": "Correo para Rastreo",
-      "checkout.address": "Dirección en EE. UU.",
+      "checkout.email": "Correo para Confirmación",
+      "checkout.phone": "Teléfono / SMS (opcional)",
+      "checkout.delivery": "Método de Entrega",
+      "checkout.deliveryShip": "Envío en EE. UU. (USPS)",
+      "checkout.deliveryPickup": "Entrega Local — San Diego",
+      "checkout.address": "Dirección en EE. UU. (para calcular envío)",
       "checkout.city": "Ciudad",
       "checkout.state": "Estado",
       "checkout.zip": "Código ZIP",
-      "checkout.payment": "Método de Pago",
-      "checkout.placeOrder": "Simular Pedido"
+      "checkout.payment": "Pago Preferido (se paga tras confirmar)",
+      "checkout.payCash": "Efectivo (Pickup)",
+      "checkout.notesLabel": "Notas / Horario de Pickup (opcional)",
+      "checkout.placeOrder": "Confirmar Reserva de 24 Horas"
     }
   };
 
@@ -608,9 +624,14 @@
               <span class="price-current" style="font-size:1.45rem">${formatUSD(p.price)}</span>
               ${p.compareAtPrice ? `<span class="price-compare">${formatUSD(p.compareAtPrice)}</span>` : ""}
             </div>
-            <button type="button" class="btn btn-primary" id="qvAddBtn" ${locked ? "disabled" : ""}>
-              ${locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart")}
-            </button>
+            <div class="qv-actions">
+              <button type="button" class="btn btn-primary" id="qvAddBtn" ${locked ? "disabled" : ""}>
+                ${locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart")}
+              </button>
+              <button type="button" class="btn btn-secondary" id="qvReserveBtn">
+                ${L === "es" ? "Reservar 24 hrs" : "Reserve (24h Hold)"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -622,20 +643,60 @@
       document.getElementById("productModalBackdrop").hidden = true;
       openCart();
     });
+    document.getElementById("qvReserveBtn").addEventListener("click", () => {
+      if (!locked) addToCart(p.id);
+      document.getElementById("productModalBackdrop").hidden = true;
+      openCheckout();
+    });
+  }
+
+  function getSelectedDelivery() {
+    const checked = document.querySelector("input[name=\"deliveryMethod\"]:checked");
+    return checked ? checked.value : "shipping";
+  }
+
+  function syncDeliveryFields() {
+    const isPickup = getSelectedDelivery() === "pickup";
+    const wrap = document.getElementById("shippingFieldsWrap");
+    wrap.hidden = isPickup;
+    wrap.querySelectorAll("input, select").forEach((el) => {
+      el.required = !isPickup;
+    });
+    renderCheckoutSummary();
+  }
+
+  function getCheckoutPricing() {
+    const isPickup = getSelectedDelivery() === "pickup";
+    const select = document.getElementById("checkoutState");
+    const opt = select.options[select.selectedIndex];
+    const taxRate = isPickup ? 0.0775 : parseFloat(opt.dataset.tax || "0");
+    const taxLabel = isPickup
+      ? (state.lang === "es" ? "Impuesto Est. San Diego, CA (7.75%)" : "Est. San Diego, CA Tax (7.75%)")
+      : `Est. ${opt.value} Sales Tax (${(taxRate * 100).toFixed(2)}%)`;
+    const { subtotal, shipping: baseShipping } = getTotals();
+    const shipping = isPickup ? 0 : baseShipping;
+    const estTax = subtotal * taxRate;
+    const grand = subtotal + shipping + estTax;
+    return { isPickup, subtotal, shipping, estTax, grand, taxLabel };
   }
 
   function renderCheckoutSummary() {
-    const select = document.getElementById("checkoutState");
-    const opt = select.options[select.selectedIndex];
-    const taxRate = parseFloat(opt.dataset.tax || "0");
-    const { subtotal, shipping } = getTotals();
-    const estTax = subtotal * taxRate;
-    const grand = subtotal + shipping + estTax;
+    const { isPickup, subtotal, shipping, estTax, grand, taxLabel } = getCheckoutPricing();
+    const itemsHtml = state.cart.map((entry) => {
+      const p = getProduct(entry.id);
+      if (!p) return "";
+      return `<div class="checkout-item-line"><span>${entry.qty}× ${p.title[state.lang]}</span><strong class="mono">${formatUSD(p.price * entry.qty)}</strong></div>`;
+    }).join("");
+
+    const shippingDisplay = isPickup
+      ? (state.lang === "es" ? "GRATIS (Pickup)" : "FREE (Pickup)")
+      : (shipping === 0 ? (state.lang === "es" ? "GRATIS" : "FREE") : formatUSD(shipping));
 
     document.getElementById("checkoutSummary").innerHTML = `
+      ${itemsHtml ? `<div class="checkout-items-preview">${itemsHtml}</div>` : ""}
       <div class="summary-row"><span>${t("cart.subtotal")}</span><span class="mono">${formatUSD(subtotal)}</span></div>
-      <div class="summary-row"><span>${t("cart.shipping")}</span><span class="mono">${shipping === 0 ? "FREE" : formatUSD(shipping)}</span></div>
-      <div class="summary-row"><span>Est. ${opt.value} Sales Tax (${(taxRate * 100).toFixed(2)}%)</span><span class="mono">${formatUSD(estTax)}</span></div>
+      <div class="summary-row"><span>${t("cart.shipping")}</span><span class="mono">${shippingDisplay}</span></div>
+      <div class="summary-row"><span>${taxLabel}</span><span class="mono">${formatUSD(estTax)}</span></div>
       <div class="summary-row total-row" style="margin-bottom:0"><strong>Total (USD)</strong><strong class="mono">${formatUSD(grand)}</strong></div>
     `;
   }
@@ -644,7 +705,10 @@
     closeCart();
     document.getElementById("checkoutForm").hidden = false;
     document.getElementById("checkoutSuccess").hidden = true;
-    renderCheckoutSummary();
+    const fb = document.getElementById("checkoutFeedback");
+    fb.textContent = "";
+    fb.classList.remove("error");
+    syncDeliveryFields();
     document.getElementById("checkoutModalBackdrop").hidden = false;
   }
 
@@ -736,10 +800,13 @@
     }
   });
 
-  document.getElementById("heroQuickAdd").addEventListener("click", (e) => {
-    addToCart(e.currentTarget.dataset.productId);
-    openCart();
-  });
+  const heroQuickAdd = document.getElementById("heroQuickAdd");
+  if (heroQuickAdd) {
+    heroQuickAdd.addEventListener("click", (e) => {
+      addToCart(e.currentTarget.dataset.productId);
+      openCart();
+    });
+  }
 
   document.getElementById("cartOpenBtn").addEventListener("click", openCart);
   document.getElementById("cartCloseBtn").addEventListener("click", closeCart);
@@ -759,28 +826,93 @@
 
   document.getElementById("checkoutBtn").addEventListener("click", openCheckout);
   document.getElementById("checkoutState").addEventListener("change", renderCheckoutSummary);
+  document.querySelectorAll("input[name=\"deliveryMethod\"]").forEach((radio) => {
+    radio.addEventListener("change", syncDeliveryFields);
+  });
 
-  document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+  document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+    const form = e.target;
+    const fb = document.getElementById("checkoutFeedback");
+    const submitBtn = document.getElementById("placeOrderBtn");
+    const formData = new FormData(form);
+
+    if (formData.get("botcheck")) return;
+    if (!state.cart.length) return;
+
     const orderNum = "PM-" + Math.floor(100000 + Math.random() * 900000);
-    state.cart = [];
-    saveCart();
-    renderProducts();
-    renderCart();
-    e.target.hidden = true;
-    const success = document.getElementById("checkoutSuccess");
-    success.hidden = false;
-    success.innerHTML = `
-      <div class="success-badge">✓</div>
-      <h3>${state.lang === "es" ? "¡Pedido de prueba recibido!" : "Demo Order Placed!"}</h3>
-      <p style="color:var(--text-muted)">${state.lang === "es"
-        ? `Referencia <strong class="mono">${orderNum}</strong>. No se realizó ningún cargo real. Conecta Stripe Checkout o Shopify Payments para cobrar en vivo.`
-        : `Order <strong class="mono">${orderNum}</strong>. No real charge was made. Connect Stripe Checkout or Shopify Payments to accept live US orders.`}</p>
-      <button type="button" class="btn btn-primary" id="doneOrderBtn" style="margin-top:1rem">${state.lang === "es" ? "Seguir explorando" : "Back to Store"}</button>
-    `;
-    document.getElementById("doneOrderBtn").addEventListener("click", () => {
-      document.getElementById("checkoutModalBackdrop").hidden = true;
-    });
+    const { isPickup, subtotal, shipping, estTax, grand } = getCheckoutPricing();
+    const fullName = String(formData.get("fullName") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const phone = String(formData.get("phone") || "").trim() || "N/A";
+    const payMethod = String(formData.get("payMethod") || "");
+    const notes = String(formData.get("notes") || "").trim() || "N/A";
+    const deliveryLabel = isPickup
+      ? "Local Pickup — San Diego, CA (FREE)"
+      : `US Shipping (USPS) — ${String(formData.get("address") || "").trim()}, ${String(formData.get("city") || "").trim()}, ${String(formData.get("state") || "").trim()} ${String(formData.get("zip") || "").trim()}`;
+
+    const itemsSummary = state.cart.map((entry) => {
+      const p = getProduct(entry.id);
+      if (!p) return "";
+      return `${entry.qty}x ${p.title.en} (${p.set} ${p.cardNumber}, ${p.grade}) — ${formatUSD(p.price * entry.qty)}`;
+    }).filter(Boolean).join("\n");
+
+    fb.classList.remove("error");
+    fb.textContent = state.lang === "es" ? "Enviando reserva..." : "Sending reservation...";
+    submitBtn.disabled = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = state.lang === "es" ? "Reservando..." : "Reserving...";
+
+    try {
+      await submitToWeb3Forms({
+        subject: `[Pokemaster-TCG] 24h Reservation ${orderNum} — ${fullName} (${formatUSD(grand)})`,
+        replyto: email,
+        "Reservation ID": orderNum,
+        "Hold Window": "24 Hours (No charge yet)",
+        Customer: fullName,
+        Email: email,
+        Phone: phone,
+        Delivery: deliveryLabel,
+        "Preferred Payment": payMethod,
+        Items: itemsSummary,
+        Subtotal: formatUSD(subtotal),
+        Shipping: isPickup ? "FREE (Local Pickup)" : (shipping === 0 ? "FREE" : formatUSD(shipping)),
+        "Est. Tax": formatUSD(estTax),
+        "Estimated Total": formatUSD(grand),
+        Notes: notes
+      });
+
+      state.cart = [];
+      saveCart();
+      renderProducts();
+      renderCart();
+      form.reset();
+      form.hidden = true;
+
+      const success = document.getElementById("checkoutSuccess");
+      success.hidden = false;
+      success.innerHTML = `
+        <div class="success-badge">✓</div>
+        <h3>${state.lang === "es" ? "¡Reserva recibida por 24 horas!" : "24-Hour Reservation Confirmed!"}</h3>
+        <p style="color:var(--text-muted)">${state.lang === "es"
+          ? `Código <strong class="mono">${orderNum}</strong> • Total estimado <strong class="mono">${formatUSD(grand)}</strong>.<br><br>No se ha realizado ningún cobro. Te escribiremos desde <strong>${window.STORE_CONFIG.supportEmail}</strong> con la confirmación de disponibilidad y tu enlace/datos de pago (${payMethod}).`
+          : `Code <strong class="mono">${orderNum}</strong> • Est. total <strong class="mono">${formatUSD(grand)}</strong>.<br><br>No payment was charged. We'll email you from <strong>${window.STORE_CONFIG.supportEmail}</strong> to confirm availability and share your ${payMethod} instructions.`}</p>
+        <button type="button" class="btn btn-primary" id="doneOrderBtn" style="margin-top:1rem">${state.lang === "es" ? "Seguir explorando" : "Back to Store"}</button>
+      `;
+      showToast(state.lang === "es" ? `Reserva ${orderNum} enviada` : `Reservation ${orderNum} sent!`);
+      document.getElementById("doneOrderBtn").addEventListener("click", () => {
+        document.getElementById("checkoutModalBackdrop").hidden = true;
+      });
+    } catch {
+      fb.classList.add("error");
+      fb.textContent = state.lang === "es"
+        ? `No se pudo enviar la reserva. Escríbenos a ${window.STORE_CONFIG.supportEmail}.`
+        : `Could not send reservation right now. Email us at ${window.STORE_CONFIG.supportEmail}.`;
+      showToast(state.lang === "es" ? "Error al reservar" : "Reservation error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+    }
   });
 
   async function submitToWeb3Forms(payload) {

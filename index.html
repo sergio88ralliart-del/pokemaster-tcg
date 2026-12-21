@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokemaster-TCG — Authentic Graded Slabs, Singles & Sealed Boxes (US)</title>
   <meta name="description" content="US-based collectible trading card storefront featuring authenticated graded slabs, pack-fresh near mint singles, and factory-sealed booster boxes. Fast insured USPS shipping." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta property="og:title" content="Pokemaster-TCG — Authentic Graded Slabs, Singles & Sealed Boxes" />
+  <meta property="og:description" content="Curated Pokémon & collectible trading cards authenticated in-house and shipped fast from San Diego, CA." />
+  <meta property="og:image" content="assets/pokemaster-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -25,12 +30,8 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Pokemaster-TCG Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
-            <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2" />
-            <path d="M14 7L20 10.5V17.5L14 21L8 17.5V10.5L14 7Z" fill="currentColor" opacity="0.22" />
-            <path d="M15.2 9.2L10.5 15H14L12.8 19.2L17.8 13.2H14.2L15.2 9.2Z" fill="currentColor" />
-          </svg>
+        <span class="brand-mark brand-mark-logo" aria-hidden="true">
+          <img src="assets/pokemaster-logo-animated.gif" alt="" class="brand-logo-img" width="44" height="44" />
         </span>
         <span class="brand-text">Pokemaster-<span class="brand-accent">TCG</span></span>
       </a>
@@ -116,29 +117,31 @@
         </div>
 
         <div class="hero-showcase">
-          <div class="holo-stage" data-tilt>
-            <div class="holo-card-frame">
-              <div class="holo-sheen" aria-hidden="true"></div>
-              <div class="hero-card-badge">
+          <div class="hero-showcase-logo">
+            <img src="assets/pokemaster-logo-animated.gif" alt="Pokemaster TCG shield emblem featuring Charizard, Mew, Gengar, and Pikachu with animated crystal gem" class="hero-showcase-logo-img" width="280" height="280" />
+          </div>
+
+          <div class="anniversary-banner" role="region" aria-label="30th Anniversary Set Spotlight">
+            <div class="anniv-card anniv-card-charizard">
+              <img src="assets/charizard-30th.jpg?v=2" alt="30th Anniversary Classic Collection Charizard 120 HP card" width="112" height="149" />
+            </div>
+
+            <div class="anniv-center">
+              <span class="anniv-badge">
                 <span class="badge-dot"></span>
-                <span data-i18n="hero.cardBadge">Chase Card of the Week</span>
-              </div>
-              <img src="assets/slab_dragon.jpg" alt="Featured graded 10 GEM MT Ignis Dragon holographic slab" class="hero-card-img" />
-              <div class="hero-card-footer">
-                <div>
-                  <span class="mono hero-cert">CERT #89421055</span>
-                  <h3>Ignis Dragon — 10 GEM MT</h3>
-                </div>
-                <div class="hero-card-buy">
-                  <span class="mono hero-price">$385.00</span>
-                  <button type="button" class="btn btn-primary btn-sm" id="heroQuickAdd" data-product-id="slab-ignis-dragon-10" data-i18n="btn.add">Add</button>
-                </div>
-              </div>
+                <span data-i18n="anniv.badge">30th Anniversary</span>
+              </span>
+              <span class="mono anniv-years">1996 — 2026</span>
+              <h3 class="anniv-title" data-i18n="anniv.title">30 Years of Legends</h3>
+              <p class="anniv-desc" data-i18n="anniv.desc">
+                Celebrating the iconic 30th Anniversary set — rare chases, sealed drops &amp; vault-grade pulls.
+              </p>
+            </div>
+
+            <div class="anniv-card anniv-card-lugia">
+              <img src="assets/lugia-30th.jpg?v=2" alt="30th Anniversary Classic Collection Lugia Crystal Type card" width="112" height="149" />
             </div>
           </div>
-          <p class="hero-sample-note" data-i18n="hero.sampleNote">
-            * Sample placeholder artwork shown — easily swap in your real Pokémon card photos inside <code>data/products.js</code>.
-          </p>
         </div>
       </div>
     </section>
@@ -383,12 +386,9 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
-              <path d="M14 2L25 8.5V19.5L14 26L3 19.5V8.5L14 2Z" stroke="currentColor" stroke-width="2" />
-              <path d="M15.2 9.2L10.5 15H14L12.8 19.2L17.8 13.2H14.2L15.2 9.2Z" fill="currentColor" />
-            </svg>
+        <a href="#top" class="brand footer-brand-head">
+          <span class="footer-logo-wrap">
+            <img src="assets/pokemaster-logo-animated.gif" alt="Pokemaster TCG animated logo" class="footer-logo-img" width="84" height="84" />
           </span>
           <span class="brand-text">Pokemaster-<span class="brand-accent">TCG</span></span>
         </a>
@@ -474,7 +474,7 @@
         <strong class="mono" id="cartTotal">$0.00</strong>
       </div>
       <p class="tax-caption" data-i18n="cart.taxCaption">US state sales tax (if applicable) is calculated at checkout.</p>
-      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="cart.checkout">Proceed to Checkout</button>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutBtn" data-i18n="cart.checkout">Reserve Order (24h Hold)</button>
     </div>
   </aside>
 
@@ -486,75 +486,113 @@
     </div>
   </div>
 
-  <!-- Demo Checkout Modal -->
+  <!-- 24-Hour Reservation / Checkout Modal -->
   <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-      <button type="button" class="icon-close modal-close" id="checkoutModalClose" aria-label="Close checkout">&times;</button>
+      <button type="button" class="icon-close modal-close" id="checkoutModalClose" aria-label="Close reservation dialog">&times;</button>
       <div class="checkout-head">
-        <span class="eyebrow-mini" data-i18n="checkout.badge">DEMO CHECKOUT PREVIEW</span>
-        <h2 id="checkoutTitle" data-i18n="checkout.title">Complete Your Order</h2>
-        <p data-i18n="checkout.note">UI prototype ready to connect to Stripe Checkout or Shopify Payments.</p>
+        <span class="eyebrow-mini" data-i18n="checkout.badge">24-HOUR HOLD • NO CHARGE NOW</span>
+        <h2 id="checkoutTitle" data-i18n="checkout.title">Reserve Your Vault Order</h2>
+        <p data-i18n="checkout.note">We'll hold your items for 24 hours and email confirmation &amp; payment instructions from supporttcg@pokemaster-tcg.com.</p>
       </div>
 
       <form id="checkoutForm" class="checkout-form">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
         <div class="form-row">
           <label>
             <span data-i18n="checkout.fullName">Full Name</span>
-            <input type="text" required placeholder="Jordan Hayes" />
+            <input type="text" name="fullName" required placeholder="Jordan Hayes" />
           </label>
           <label>
-            <span data-i18n="checkout.email">Email for Tracking</span>
-            <input type="email" required placeholder="jordan@email.com" />
-          </label>
-        </div>
-        <label>
-          <span data-i18n="checkout.address">US Street Address</span>
-          <input type="text" required placeholder="123 Market St, Apt 4B" />
-        </label>
-        <div class="form-row form-row-3">
-          <label>
-            <span data-i18n="checkout.city">City</span>
-            <input type="text" required placeholder="San Diego" />
-          </label>
-          <label>
-            <span data-i18n="checkout.state">State</span>
-            <select id="checkoutState" required>
-              <option value="CA" data-tax="0.0725">CA</option>
-              <option value="TX" data-tax="0.0625">TX</option>
-              <option value="FL" data-tax="0.06">FL</option>
-              <option value="NY" data-tax="0.04">NY</option>
-              <option value="OR" data-tax="0.00">OR (0%)</option>
-              <option value="DE" data-tax="0.00">DE (0%)</option>
-              <option value="IL" data-tax="0.0625">IL</option>
-              <option value="WA" data-tax="0.065">WA</option>
-            </select>
-          </label>
-          <label>
-            <span data-i18n="checkout.zip">ZIP Code</span>
-            <input type="text" required pattern="[0-9]{5}" placeholder="92101" />
+            <span data-i18n="checkout.email">Email for Confirmation</span>
+            <input type="email" name="email" required placeholder="jordan@email.com" />
           </label>
         </div>
 
+        <label>
+          <span data-i18n="checkout.phone">Phone / SMS (optional)</span>
+          <input type="tel" name="phone" placeholder="(619) 555-0192" />
+        </label>
+
         <div class="pay-method-group">
-          <span class="group-label" data-i18n="checkout.payment">Payment Method</span>
-          <div class="pay-options">
+          <span class="group-label" data-i18n="checkout.delivery">Delivery Method</span>
+          <div class="delivery-options">
             <label class="pay-option">
-              <input type="radio" name="payMethod" value="card" checked />
-              <span>Stripe Card</span>
+              <input type="radio" name="deliveryMethod" value="shipping" checked />
+              <span data-i18n="checkout.deliveryShip">US Shipping (USPS)</span>
             </label>
             <label class="pay-option">
-              <input type="radio" name="payMethod" value="apple" />
-              <span>Apple Pay</span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="paypal" />
-              <span>PayPal</span>
+              <input type="radio" name="deliveryMethod" value="pickup" />
+              <span data-i18n="checkout.deliveryPickup">Local Pickup — San Diego</span>
             </label>
           </div>
         </div>
 
+        <div id="shippingFieldsWrap" class="shipping-fields-wrap">
+          <label>
+            <span data-i18n="checkout.address">US Street Address (for shipping quote)</span>
+            <input type="text" name="address" required placeholder="123 Market St, Apt 4B" />
+          </label>
+          <div class="form-row form-row-3">
+            <label>
+              <span data-i18n="checkout.city">City</span>
+              <input type="text" name="city" required placeholder="San Diego" />
+            </label>
+            <label>
+              <span data-i18n="checkout.state">State</span>
+              <select id="checkoutState" name="state" required>
+                <option value="CA" data-tax="0.0725">CA</option>
+                <option value="TX" data-tax="0.0625">TX</option>
+                <option value="FL" data-tax="0.06">FL</option>
+                <option value="NY" data-tax="0.04">NY</option>
+                <option value="OR" data-tax="0.00">OR (0%)</option>
+                <option value="DE" data-tax="0.00">DE (0%)</option>
+                <option value="IL" data-tax="0.0625">IL</option>
+                <option value="WA" data-tax="0.065">WA</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="checkout.zip">ZIP Code</span>
+              <input type="text" name="zip" required pattern="[0-9]{5}" placeholder="92101" />
+            </label>
+          </div>
+        </div>
+
+        <div class="pay-method-group">
+          <span class="group-label" data-i18n="checkout.payment">Preferred Payment Method (paid after confirmation)</span>
+          <div class="pay-options pay-options-wrap">
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="PayPal G&S" checked />
+              <span>PayPal G&amp;S</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Venmo Business" />
+              <span>Venmo</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Zelle" />
+              <span>Zelle</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Card / Apple Pay Link" />
+              <span>Card / Apple Pay</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Cash (San Diego Pickup)" />
+              <span data-i18n="checkout.payCash">Cash (Pickup)</span>
+            </label>
+          </div>
+        </div>
+
+        <label>
+          <span data-i18n="checkout.notesLabel">Notes / Preferred Pickup Time (optional)</span>
+          <input type="text" name="notes" placeholder="e.g., Pickup Saturday afternoon in San Diego" />
+        </label>
+
         <div class="checkout-summary" id="checkoutSummary"></div>
-        <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn" data-i18n="checkout.placeOrder">Simulate Order Placement</button>
+        <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn" data-i18n="checkout.placeOrder">Confirm 24-Hour Reservation</button>
+        <p class="form-feedback" id="checkoutFeedback" role="status"></p>
       </form>
       <div id="checkoutSuccess" class="checkout-success" hidden></div>
     </div>

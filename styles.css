@@ -138,6 +138,7 @@ code {
   font-weight: 700;
   font-size: 1.2rem;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-mark {
@@ -149,6 +150,89 @@ code {
   color: var(--gold-bright);
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(56, 189, 248, 0.12));
   border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.brand-mark-logo {
+  width: 46px;
+  height: 46px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #0b0f1b;
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-mark-logo {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.35), 0 0 10px rgba(251, 191, 36, 0.25);
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.hero-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-brand-lockup .eyebrow-pill {
+  margin-bottom: 0;
+}
+
+.hero-logo-wrap {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 22px;
+  padding: 2px;
+  background: radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.24), rgba(11, 15, 27, 0.96) 72%);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    0 0 34px rgba(56, 189, 248, 0.22),
+    0 0 18px rgba(245, 158, 11, 0.16);
+  overflow: hidden;
+}
+
+.hero-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.footer-brand-head {
+  gap: 0.9rem;
+}
+
+.footer-logo-wrap {
+  display: block;
+  width: 78px;
+  height: 78px;
+  padding: 3px;
+  border-radius: 16px;
+  background: #0b0f1b;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 22px rgba(56, 189, 248, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.footer-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
 }
 
 .brand-accent {
@@ -328,7 +412,7 @@ code {
 /* Hero */
 .hero {
   position: relative;
-  padding: 4.5rem 0 4.25rem;
+  padding: 3.25rem 0 4rem;
   overflow: hidden;
 }
 
@@ -455,6 +539,198 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-showcase-logo {
+  position: relative;
+  width: 276px;
+  height: 276px;
+  border-radius: 28px;
+  padding: 6px;
+  background: radial-gradient(circle at 50% 62%, rgba(56, 189, 248, 0.2), rgba(11, 15, 27, 0.94) 72%);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.58),
+    0 0 48px rgba(56, 189, 248, 0.2),
+    0 0 28px rgba(245, 158, 11, 0.14);
+  overflow: hidden;
+}
+
+.hero-showcase-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+/* 30th Anniversary Banner */
+.anniversary-banner {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  display: grid;
+  grid-template-columns: 108px 1fr 108px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 12% 50%, rgba(245, 158, 11, 0.14), transparent 55%),
+    radial-gradient(circle at 88% 50%, rgba(56, 189, 248, 0.14), transparent 55%),
+    linear-gradient(160deg, rgba(17, 24, 39, 0.95), rgba(7, 11, 20, 0.98));
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.6),
+    0 0 34px rgba(245, 158, 11, 0.1),
+    0 0 34px rgba(56, 189, 248, 0.08);
+}
+
+.anniv-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #070b14;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.anniv-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.anniv-card-charizard {
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.22);
+}
+
+.anniv-card-charizard:hover {
+  transform: translateY(-3px) rotate(-2deg) scale(1.03);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.38);
+}
+
+.anniv-card-lugia {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.22);
+}
+
+.anniv-card-lugia:hover {
+  transform: translateY(-3px) rotate(2deg) scale(1.03);
+  box-shadow: 0 14px 30px rgba(56, 189, 248, 0.38);
+}
+
+.anniv-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.32rem;
+  padding-inline: 0.15rem;
+}
+
+.anniv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: var(--gold-bright);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.anniv-years {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  margin-top: 0.12rem;
+}
+
+.anniv-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.15;
+  background: linear-gradient(110deg, #fde68a 0%, #fbbf24 48%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.anniv-desc {
+  margin: 0.1rem 0 0;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.holo-stage-compact {
+  max-width: 390px;
+}
+
+.holo-card-compact {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: stretch;
+  gap: 0;
+  min-height: 148px;
+}
+
+.hero-card-thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #070b14;
+  border-right: 1px solid var(--border);
+}
+
+.hero-card-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: rgba(7, 11, 20, 0.92);
+}
+
+.hero-card-badge.hero-card-badge-inline {
+  position: static;
+  top: auto;
+  left: auto;
+  align-self: flex-start;
+  padding: 0.24rem 0.6rem;
+  font-size: 0.68rem;
+  margin-bottom: 0.1rem;
+}
+
+.hero-card-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+.hero-card-body .hero-card-buy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
 }
 
 .holo-stage {
@@ -1524,11 +1800,22 @@ label input:focus, label select:focus {
 
 .qv-price-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
+}
+
+.qv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.qv-actions .btn {
+  flex: 1;
+  min-width: 150px;
 }
 
 /* Checkout Modal */
@@ -1567,10 +1854,51 @@ label input:focus, label select:focus {
   margin-bottom: 0.4rem;
 }
 
+.delivery-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.shipping-fields-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.shipping-fields-wrap[hidden] {
+  display: none;
+}
+
 .pay-options {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
+}
+
+.pay-options-wrap {
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+}
+
+.checkout-items-preview {
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.checkout-item-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.checkout-item-line span:first-child {
+  color: var(--text-muted);
 }
 
 .pay-option {
@@ -1671,6 +1999,10 @@ label input:focus, label select:focus {
     text-align: center;
   }
 
+  .hero-brand-lockup {
+    align-items: center;
+  }
+
   .hero-subtitle {
     margin-inline: auto;
   }
@@ -1741,6 +2073,87 @@ label input:focus, label select:focus {
 
   .metric-divider {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: min(1200px, calc(100% - 1.25rem));
+  }
+
+  .header-inner {
+    height: 64px;
+    gap: 0.45rem;
+  }
+
+  .brand {
+    gap: 0.42rem;
+    font-size: 0.95rem;
+  }
+
+  .brand-mark-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .header-actions {
+    gap: 0.38rem;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    padding: 0.24rem 0.42rem;
+    font-size: 0.68rem;
+  }
+
+  .cart-trigger {
+    padding: 0.38rem 0.58rem;
+    gap: 0.3rem;
+  }
+
+  .cart-count {
+    min-width: 19px;
+    height: 19px;
+    font-size: 0.68rem;
+  }
+
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    flex-shrink: 0;
+  }
+
+  .hero-logo-wrap {
+    width: 120px;
+    height: 120px;
+  }
+
+  .hero-showcase-logo {
+    width: 224px;
+    height: 224px;
+    border-radius: 24px;
+  }
+
+  .holo-card-compact {
+    grid-template-columns: 96px 1fr;
+    min-height: 132px;
+  }
+
+  .anniversary-banner {
+    grid-template-columns: 82px 1fr 82px;
+    gap: 0.6rem;
+    padding: 0.65rem;
+  }
+
+  .anniv-title {
+    font-size: 0.88rem;
+  }
+
+  .anniv-desc {
+    font-size: 0.68rem;
+    line-height: 1.32;
   }
 }
 
