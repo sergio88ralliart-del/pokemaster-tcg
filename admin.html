@@ -201,7 +201,10 @@
       <section id="tab-reservations" hidden>
         <div class="toolbar">
           <strong id="resCount" class="mono" style="color:var(--muted);font-size:0.86rem">0 reservas</strong>
-          <button type="button" class="btn btn-ghost btn-sm" id="refreshResBtn">↻ Actualizar</button>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" id="exportPirateShipBtn">⬇ Exportar CSV (Pirate Ship)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshResBtn">↻ Actualizar</button>
+          </div>
         </div>
         <div id="reservationList"></div>
       </section>
@@ -374,8 +377,10 @@
                 <button type="button" class="btn btn-ghost btn-sm" data-stock-delta="1" data-id="${p.id}">+</button>
               </div>
               <div class="price-wrap" style="display:flex;gap:0.35rem;align-items:center">
-                <input class="price-input" type="number" step="0.01" min="0" value="${Number(p.price).toFixed(2)}" data-price-id="${p.id}" />
+                <input class="price-input" type="number" step="0.01" min="0" value="${Number(p.price).toFixed(2)}" data-price-id="${p.id}" title="Precio USD" />
                 <button type="button" class="btn btn-ghost btn-sm" data-save-price="${p.id}">$</button>
+                <input class="price-input" style="width:62px" type="number" step="0.5" min="1" value="${Number(p.weight_oz || 4).toFixed(1)}" data-weight-id="${p.id}" title="Peso en oz" />
+                <button type="button" class="btn btn-ghost btn-sm" data-save-weight="${p.id}">oz</button>
               </div>
               <div class="row-actions" style="display:flex;gap:0.35rem">
                 <button type="button" class="btn btn-danger btn-sm" data-mark-out="${p.id}" ${soldOut ? "disabled" : ""}>Agotado</button>
@@ -406,6 +411,7 @@
                   <div class="p-meta">${when} · ${r.customer_email} · ${r.customer_phone || ""}</div>
                 </div>
                 <div style="display:flex;gap:0.5rem;align-items:center">
+                  ${r.printed_at ? `<span class="pill pill-info">Impresa</span>` : ""}
                   ${statusPill[r.status] || r.status}
                   <strong class="mono">${money(r.total)}</strong>
                 </div>
@@ -413,10 +419,14 @@
               <div class="res-items">
                 ${items.map((it) => `<div>${it.qty}× ${it.title} — <span class="mono">${money(it.price * it.qty)}</span></div>`).join("")}
                 <div class="p-meta" style="margin-top:0.35rem">${r.address || ""} • Pago: ${r.payment_method || ""} • Notas: ${r.notes || "N/A"}</div>
+                ${r.tracking_number ? `<div class="p-meta" style="margin-top:0.35rem;color:#6ee7b7">📦 USPS Tracking: <a href="${r.tracking_url || "#"}" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:underline">${r.tracking_number}</a>${r.shipping_cost != null ? ` • Guía: ${money(r.shipping_cost)}` : ""}${r.package_oz ? ` • ${r.package_oz} oz` : ""}${r.label_url ? ` • <a href="${r.label_url}" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:underline">Abrir PDF 4×6</a>` : ""}</div>` : ""}
+                ${r.shipping_error ? `<div class="p-meta" style="margin-top:0.35rem;color:#fda4af">⚠️ Error envío: ${r.shipping_error}</div>` : ""}
               </div>
               <div class="res-actions">
                 <button type="button" class="btn btn-emerald btn-sm" data-res-status="confirmed" data-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Confirmar Pago</button>
                 <button type="button" class="btn btn-ghost btn-sm" data-res-status="shipped" data-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Marcar Enviado</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-print-order="${r.order_num}">🖨 Imprimir 4×6</button>
+                ${r.shipping_error ? `<button type="button" class="btn btn-primary btn-sm" data-retry-label="${r.order_num}">↻ Reintentar USPS</button>` : ""}
                 <button type="button" class="btn btn-danger btn-sm" data-cancel-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Cancelar y Restaurar Stock</button>
               </div>
             </div>
@@ -461,8 +471,114 @@
         showView("login");
       });
 
+      function csvCell(v) {
+        const s = String(v ?? "");
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      function parseUsAddress(raw) {
+        const clean = String(raw || "").replace(/^US Shipping \(USPS\)\s*[—-]\s*/i, "").trim();
+        // Matches: "street[, apt], City, ST 12345"
+        const m = clean.match(/^(.*),\s*([^,]+),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)\s*$/i);
+        if (!m) return { address1: clean, address2: "", city: "", state: "", zip: "" };
+        const streetPart = m[1].trim();
+        const parts = streetPart.split(",").map((x) => x.trim()).filter(Boolean);
+        return {
+          address1: parts[0] || streetPart,
+          address2: parts.slice(1).join(", "),
+          city: m[2].trim(),
+          state: m[3].toUpperCase(),
+          zip: m[4].trim()
+        };
+      }
+
+      function exportPirateShipCSV() {
+        const shippable = reservations.filter(
+          (r) => r.status === "confirmed" && String(r.delivery_method || "shipping").toLowerCase() !== "pickup"
+        );
+        if (!shippable.length) {
+          toast("No hay órdenes Pagadas/Confirmadas con envío USPS.");
+          return;
+        }
+        const headers = [
+          "Order ID", "Name", "Company", "Address 1", "Address 2",
+          "City", "State", "Zip", "Country", "Email", "Phone",
+          "Item Description", "Order Value"
+        ];
+        const rows = shippable.map((r) => {
+          const addr = parseUsAddress(r.address);
+          const items = Array.isArray(r.items) ? r.items : [];
+          const desc = items.map((i) => `${i.qty}x ${i.title}`).join(", ");
+          const phone = r.customer_phone && r.customer_phone !== "N/A" ? r.customer_phone : "";
+          return [
+            r.order_num, r.customer_name, "", addr.address1, addr.address2,
+            addr.city, addr.state, addr.zip, "US", r.customer_email, phone,
+            desc, Number(r.subtotal || r.total || 0).toFixed(2)
+          ].map(csvCell).join(",");
+        });
+        const csv = [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = URL.createObjectURL(blob);
+        a.download = `pokemaster-tcg-pirateship-${stamp}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        toast(`CSV descargado (${shippable.length} envío${shippable.length === 1 ? "" : "s"})`);
+      }
+
+      function openPrintableLabel(r) {
+        const items = Array.isArray(r.items) ? r.items : [];
+        const addr = String(r.address || "").replace(/^US Shipping \(USPS\)\s*[—-]\s*/i, "");
+        const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const w = window.open("", "_blank", "width=460,height=680");
+        if (!w) { toast("Permite ventanas emergentes para imprimir."); return; }
+        w.document.write(`<!DOCTYPE html><html><head><title>${esc(r.order_num)}</title><style>
+          @page{size:4in 6in;margin:0}
+          body{margin:0;padding:12px;font-family:-apple-system,system-ui,sans-serif;color:#000;width:4in;box-sizing:border-box}
+          .box{border:2px solid #000;padding:10px;min-height:5.65in;display:flex;flex-direction:column}
+          .hdr{background:#000;color:#fff;padding:8px 10px;margin:-10px -10px 10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+          .small{font-size:10px;color:#444}
+          .ord{font-family:ui-monospace,monospace;font-size:18px;font-weight:700;margin:2px 0 8px}
+          .shipto{border-top:1px dashed #000;border-bottom:2px solid #000;padding:8px 0;margin:8px 0}
+          .items{flex:1;font-size:11px;line-height:1.45}
+          .row{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+          .tot{border-top:1.5px solid #000;padding-top:6px;font-size:11px}
+          .grand{font-size:14px;font-weight:800;margin-top:4px}
+          .foot{border-top:1px dashed #000;margin-top:8px;padding-top:6px;text-align:center;font-size:9px;color:#555}
+        </style></head><body><div class="box">
+          <div class="hdr"><span>POKEMASTER-TCG</span><span>${String(r.delivery_method).toLowerCase() === "pickup" ? "LOCAL PICKUP" : "USPS SHIPPING"}</span></div>
+          <div class="small">ORDER • ${esc(String(r.created_at || "").slice(0, 10))}</div>
+          <div class="ord">${esc(r.order_num)}</div>
+          <div class="small">FROM: Pokemaster-TCG • San Diego, CA • supporttcg@pokemaster-tcg.com</div>
+          <div class="shipto">
+            <div class="small" style="font-weight:800;margin-bottom:4px">SHIP TO</div>
+            <div style="font-size:15px;font-weight:800">${esc(r.customer_name)}</div>
+            <div style="font-size:12px;font-weight:600;margin:2px 0">${esc(addr)}</div>
+            <div class="small">${r.customer_phone && r.customer_phone !== "N/A" ? `Tel: ${esc(r.customer_phone)} • ` : ""}${esc(r.customer_email)}</div>
+          </div>
+          <div class="items">
+            <div style="font-weight:800;font-size:11px;margin-bottom:6px">PACKING SLIP</div>
+            ${items.map((i) => `<div class="row"><span>[${i.qty}x] ${esc(i.title)}</span><strong>${money(i.price * i.qty)}</strong></div>`).join("")}
+          </div>
+          <div class="tot">
+            <div class="row"><span>Subtotal</span><span>${money(r.subtotal)}</span></div>
+            <div class="row"><span>Shipping</span><span>${Number(r.shipping) <= 0 ? "FREE" : money(r.shipping)}</span></div>
+            <div class="row"><span>Est. Tax</span><span>${money(r.tax)}</span></div>
+            <div class="row grand"><span>TOTAL (USD)</span><span>${money(r.total)}</span></div>
+            <div class="small" style="margin-top:4px">Payment: ${esc(r.payment_method || "Venmo / Zelle")}</div>
+            ${r.notes && r.notes !== "N/A" ? `<div class="small">Note: ${esc(r.notes)}</div>` : ""}
+          </div>
+          <div class="foot">Thank you for collecting with Pokemaster-TCG! • pokemaster-tcg.com</div>
+        </div><script>window.onload=()=>window.print();<\/script></body></html>`);
+        w.document.close();
+      }
+
       $("refreshBtn").addEventListener("click", loadAll);
       $("refreshResBtn").addEventListener("click", loadAll);
+      $("exportPirateShipBtn").addEventListener("click", exportPirateShipCSV);
 
       $("productList").addEventListener("click", async (e) => {
         const deltaBtn = e.target.closest("[data-stock-delta]");
@@ -489,6 +605,19 @@
             body: JSON.stringify({ price: val, updated_at: new Date().toISOString() })
           });
           toast(`Precio guardado: ${money(val)}`);
+          await loadAll();
+          return;
+        }
+        const weightBtn = e.target.closest("[data-save-weight]");
+        if (weightBtn) {
+          const id = weightBtn.dataset.saveWeight;
+          const input = document.querySelector(`[data-weight-id="${id}"]`);
+          const val = Math.max(1, Number(input.value || 4));
+          await api(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ weight_oz: val, updated_at: new Date().toISOString() })
+          });
+          toast(`Peso guardado: ${val} oz`);
           await loadAll();
           return;
         }
@@ -523,6 +652,24 @@
             body: JSON.stringify({ status, updated_at: new Date().toISOString() })
           });
           toast(`Reserva ${order} → ${status}`);
+          await loadAll();
+          return;
+        }
+        const printBtn = e.target.closest("[data-print-order]");
+        if (printBtn) {
+          const order = printBtn.dataset.printOrder;
+          const r = reservations.find((x) => x.order_num === order);
+          if (r) openPrintableLabel(r);
+          return;
+        }
+        const retryBtn = e.target.closest("[data-retry-label]");
+        if (retryBtn) {
+          const order = retryBtn.dataset.retryLabel;
+          await api(`/rest/v1/reservations?order_num=eq.${encodeURIComponent(order)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ shipping_error: null, printed_at: null, updated_at: new Date().toISOString() })
+          });
+          toast(`Reintentando guía USPS para ${order}...`);
           await loadAll();
           return;
         }
