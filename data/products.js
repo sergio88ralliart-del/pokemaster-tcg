@@ -10,7 +10,9 @@ window.STORE_CONFIG = {
   web3formsKey: "0420debe-6104-44c8-a05b-54c810211f85",
   freeShippingThreshold: 150,
   flatShippingRate: 5.95,
-  currency: "USD"
+    currency: "USD",
+  supabaseUrl: "https://jwlnsikctptditbhmfon.supabase.co",
+  supabaseAnonKey: "sb_publishable_-SP06iG4moRP9hCNUnmDtQ_yP7iGp_H"
 };
 
 window.PRODUCTS = [
