@@ -1392,6 +1392,56 @@ label input:focus, label select:focus {
   color: var(--emerald);
 }
 
+.reviews-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.btn-google-review {
+  background: var(--surface-elevated);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  color: var(--text);
+  padding: 0.78rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  gap: 0.6rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.btn-google-review:hover {
+  border-color: var(--gold-bright);
+  background: rgba(251, 191, 36, 0.1);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.22);
+}
+
+.reviews-cta-note {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.footer-google-wrap {
+  margin: 0.55rem 0 0;
+}
+
+.footer-google-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.footer-google-link:hover {
+  text-decoration: underline;
+}
+
 /* Newsletter */
 .newsletter-card {
   display: flex;
