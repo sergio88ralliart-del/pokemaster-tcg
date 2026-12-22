@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokemaster-TCG — Panel Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-b: #fbbf24;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --danger: #f43f5e;
+      --font-display: "Space Grotesk", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0; min-height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: var(--font-mono); }
+    .wrap { width: min(1080px, calc(100% - 1.5rem)); margin: 0 auto; padding: 1.25rem 0 3rem; }
+    header.top {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 0.9rem 1.15rem; margin-bottom: 1.5rem;
+      background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: inherit; font-family: var(--font-display); font-weight: 700; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .brand span.accent { color: var(--gold-b); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.56rem 0.95rem; border-radius: 10px; border: 1px solid transparent;
+      font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-b)); color: #070b14; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.05); border-color: var(--border-strong); color: var(--text); }
+    .btn-danger { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.45); color: #fda4af; }
+    .btn-emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .btn-sm { padding: 0.38rem 0.68rem; font-size: 0.78rem; border-radius: 8px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 1.4rem;
+    }
+    .auth-card { max-width: 440px; margin: 3rem auto; }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0 0 0.5rem; }
+    p.muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.2rem; line-height: 1.5; }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.85rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.62rem 0.8rem; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--text); font: inherit; font-size: 0.9rem;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 0.58rem 1rem; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); font: inherit;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.5); color: var(--gold-b); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1.25rem; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; }
+    .stat small { display: block; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat strong { display: block; font-size: 1.35rem; font-family: var(--font-mono); margin-top: 0.25rem; }
+    .product-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .p-row {
+      display: grid; grid-template-columns: 60px 1.6fr auto auto auto; align-items: center; gap: 0.9rem;
+      padding: 0.8rem 0.95rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .p-row.soldout { border-color: rgba(244, 63, 94, 0.35); background: rgba(244, 63, 94, 0.04); }
+    .p-row img { width: 60px; height: 72px; object-fit: contain; background: #090e1a; border-radius: 8px; padding: 2px; }
+    .p-title { font-weight: 600; font-size: 0.94rem; }
+    .p-meta { color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; }
+    .pill {
+      display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .pill-out { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.45); }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .pill-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .stock-box { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .stock-val { min-width: 34px; text-align: center; font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem; }
+    .price-input { width: 92px; padding: 0.36rem 0.5rem; font-family: var(--font-mono); font-size: 0.85rem; }
+    .res-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.75rem;
+    }
+    .res-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .res-items { background: var(--surface-2); border-radius: 10px; padding: 0.65rem 0.8rem; font-size: 0.82rem; }
+    .res-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
+    .msg { font-size: 0.84rem; margin-top: 0.65rem; min-height: 1.2em; }
+    .msg.err { color: #fda4af; }
+    .msg.ok { color: #6ee7b7; }
+    .code-inline { background: rgba(255,255,255,0.08); padding: 0.1rem 0.38rem; border-radius: 5px; font-family: var(--font-mono); color: var(--gold-b); font-size: 0.82rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+      padding: 0.65rem 1.1rem; border-radius: 999px; background: var(--surface-2);
+      border: 1px solid rgba(251, 191, 36, 0.45); font-size: 0.85rem; z-index: 99;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+    @media (max-width: 780px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .p-row { grid-template-columns: 52px 1fr; }
+      .p-row .stock-box, .p-row .price-wrap, .p-row .row-actions { grid-column: 1 / -1; justify-self: start; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="/" class="brand">
+        <img src="assets/pokemaster-logo.jpg" alt="Pokemaster-TCG" />
+        <span>Pokemaster-<span class="accent">TCG</span> Admin</span>
+      </a>
+      <div style="display:flex;gap:0.5rem;align-items:center">
+        <a href="/" class="btn btn-ghost btn-sm">Ver Tienda</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" hidden>Salir</button>
+      </div>
+    </header>
+
+    <!-- Setup notice when Supabase keys are not yet filled in -->
+    <section id="setupView" class="card auth-card" hidden>
+      <h2>Falta conectar Supabase</h2>
+      <p class="muted">
+        El panel admin y el descuento automático de stock ya están listos. Solo falta pegar tu <span class="code-inline">supabaseUrl</span> y <span class="code-inline">supabaseAnonKey</span> en <span class="code-inline">data/products.js</span>:
+      </p>
+      <ol style="color:var(--muted);font-size:0.86rem;line-height:1.65;padding-left:1.2rem;margin:0 0 1.2rem">
+        <li>Crea un proyecto gratis en <strong>supabase.com</strong>.</li>
+        <li>Ve a <strong>SQL Editor</strong> y ejecuta el archivo <span class="code-inline">supabase_schema.sql</span>.</li>
+        <li>En <strong>Authentication → Users</strong>, crea tu usuario admin (email + password) y desactiva signups públicos.</li>
+        <li>Copia tu <strong>Project URL</strong> y <strong>anon public key</strong> en <span class="code-inline">data/products.js</span>.</li>
+      </ol>
+      <a href="/" class="btn btn-primary" style="width:100%">Volver a la Tienda</a>
+    </section>
+
+    <!-- Login view -->
+    <section id="loginView" class="card auth-card" hidden>
+      <h2>Iniciar sesión</h2>
+      <p class="muted">Acceso privado para gestionar inventario, precios y reservas de 24 horas.</p>
+      <form id="loginForm">
+        <label>
+          Correo admin
+          <input type="email" id="loginEmail" required placeholder="tu@correo.com" />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="loginBtn">Entrar al Panel</button>
+        <div id="loginMsg" class="msg err"></div>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <main id="adminView" hidden>
+      <div class="stats" id="statsBar"></div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="inventory">Inventario / Stock</button>
+        <button type="button" class="tab-btn" data-tab="reservations">Reservas (24h)</button>
+        <button type="button" class="tab-btn" data-tab="add">+ Nuevo Producto</button>
+      </div>
+
+      <!-- Inventory Tab -->
+      <section id="tab-inventory">
+        <div class="toolbar">
+          <strong id="invCount" class="mono" style="color:var(--muted);font-size:0.86rem">0 productos</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn">↻ Actualizar</button>
+        </div>
+        <div id="productList" class="product-list"></div>
+      </section>
+
+      <!-- Reservations Tab -->
+      <section id="tab-reservations" hidden>
+        <div class="toolbar">
+          <strong id="resCount" class="mono" style="color:var(--muted);font-size:0.86rem">0 reservas</strong>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshResBtn">↻ Actualizar</button>
+        </div>
+        <div id="reservationList"></div>
+      </section>
+
+      <!-- Add Product Tab -->
+      <section id="tab-add" class="card" hidden>
+        <h3 style="margin-bottom:0.8rem">Agregar Producto</h3>
+        <form id="addProductForm">
+          <div class="grid-2">
+            <label>Nombre (EN/ES)
+              <input name="title" required placeholder="Charizard ex #199/165" />
+            </label>
+            <label>Set
+              <input name="set_name" required placeholder="151 / White Flare" />
+            </label>
+          </div>
+          <div class="grid-3">
+            <label>Categoría
+              <select name="category">
+                <option value="raw">Raw Single</option>
+                <option value="slabs">Graded Slab</option>
+                <option value="sealed">Sealed</option>
+                <option value="bundles">Bundle</option>
+              </select>
+            </label>
+            <label>Número / Código
+              <input name="card_number" placeholder="#199/165 o BOX-36PK" />
+            </label>
+            <label>Etiqueta / Badge
+              <input name="badge" placeholder="PSA 10 / Illustration Rare" />
+            </label>
+          </div>
+          <div class="grid-3">
+            <label>Precio USD
+              <input name="price" type="number" step="0.01" min="0" required placeholder="29.99" />
+            </label>
+            <label>Stock
+              <input name="stock" type="number" min="0" value="1" required />
+            </label>
+            <label>Grado / Condición
+              <input name="grade" placeholder="RAW NM / PSA 10 / SEALED" value="RAW NM" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>URL de imagen (TCGplayer CDN o assets/...)
+              <input name="image" required placeholder="https://tcgplayer-cdn.tcgplayer.com/product/..._in_1000x1000.jpg" />
+            </label>
+            <label>Cert # (opcional para slabs)
+              <input name="cert_number" placeholder="89421055" />
+            </label>
+          </div>
+          <label>Descripción corta
+            <textarea name="description" placeholder="Near Mint, enviada en penny sleeve y top loader desde San Diego, CA."></textarea>
+          </label>
+          <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap">
+            <label style="flex-direction:row;align-items:center;gap:0.45rem;margin:0;color:var(--text)">
+              <input type="checkbox" name="featured" style="width:auto" /> Destacado
+            </label>
+            <label style="flex-direction:row;align-items:center;gap:0.45rem;margin:0;color:var(--text)">
+              <input type="checkbox" name="is_one_of_one" checked style="width:auto" /> Pieza única (1 of 1)
+            </label>
+          </div>
+          <div style="margin-top:1.1rem;display:flex;gap:0.6rem;align-items:center">
+            <button type="submit" class="btn btn-primary">Guardar Producto</button>
+            <span id="addMsg" class="msg"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/products.js"></script>
+  <script>
+    (function () {
+      const cfg = window.STORE_CONFIG || {};
+      const BASE = (cfg.supabaseUrl || "").replace(/\/$/, "");
+      const ANON = cfg.supabaseAnonKey || "";
+      let session = loadSession();
+      let products = [];
+      let reservations = [];
+
+      const $ = (id) => document.getElementById(id);
+
+      function loadSession() {
+        try { return JSON.parse(localStorage.getItem("pm_admin_session") || "null"); } catch { return null; }
+      }
+      function saveSession(s) {
+        session = s;
+        if (s) localStorage.setItem("pm_admin_session", JSON.stringify(s));
+        else localStorage.removeItem("pm_admin_session");
+      }
+      function toast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2400);
+      }
+      function money(v) {
+        return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(v || 0));
+      }
+      function slugify(s) {
+        return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+      async function api(path, opts = {}) {
+        const headers = {
+          apikey: ANON,
+          "Content-Type": "application/json",
+          ...(session && session.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+          ...(opts.headers || {})
+        };
+        const res = await fetch(`${BASE}${path}`, { ...opts, headers });
+        if (res.status === 401) {
+          saveSession(null);
+          showView("login");
+          throw new Error("Sesión expirada. Vuelve a iniciar sesión.");
+        }
+        const text = await res.text();
+        const data = text ? JSON.parse(text) : null;
+        if (!res.ok) throw new Error((data && (data.message || data.error_description || data.msg)) || `HTTP ${res.status}`);
+        return data;
+      }
+
+      function showView(name) {
+        $("setupView").hidden = name !== "setup";
+        $("loginView").hidden = name !== "login";
+        $("adminView").hidden = name !== "admin";
+        $("logoutBtn").hidden = name !== "admin";
+      }
+
+      async function loadAll() {
+        const [prods, ress] = await Promise.all([
+          api("/rest/v1/products?select=*&order=featured.desc,price.desc"),
+          api("/rest/v1/reservations?select=*&order=created_at.desc&limit=100")
+        ]);
+        products = Array.isArray(prods) ? prods : [];
+        reservations = Array.isArray(ress) ? ress : [];
+        renderStats();
+        renderInventory();
+        renderReservations();
+      }
+
+      function renderStats() {
+        const totalUnits = products.reduce((s, p) => s + Number(p.stock || 0), 0);
+        const soldOutCount = products.filter((p) => Number(p.stock) <= 0).length;
+        const pendingRes = reservations.filter((r) => r.status === "pending").length;
+        $("statsBar").innerHTML = `
+          <div class="stat"><small>Productos</small><strong>${products.length}</strong></div>
+          <div class="stat"><small>Unidades en Stock</small><strong style="color:var(--emerald)">${totalUnits}</strong></div>
+          <div class="stat"><small>Agotados</small><strong style="color:${soldOutCount ? "#fda4af" : "var(--text)"}">${soldOutCount}</strong></div>
+          <div class="stat"><small>Reservas Pendientes</small><strong style="color:var(--gold-b)">${pendingRes}</strong></div>
+        `;
+      }
+
+      function renderInventory() {
+        $("invCount").textContent = `${products.length} producto${products.length === 1 ? "" : "s"}`;
+        $("productList").innerHTML = products.map((p) => {
+          const soldOut = Number(p.stock) <= 0;
+          const title = (p.title && (p.title.es || p.title.en)) || p.id;
+          return `
+            <div class="p-row${soldOut ? " soldout" : ""}">
+              <img src="${p.image}" alt="${title}" />
+              <div>
+                <div class="p-title">${title}</div>
+                <div class="p-meta">${p.set_name || ""} • ${p.card_number || ""} • <span class="pill ${soldOut ? "pill-out" : "pill-ok"}">${soldOut ? "Agotado" : `${p.sold_count || 0} vendidos`}</span></div>
+              </div>
+              <div class="stock-box">
+                <button type="button" class="btn btn-ghost btn-sm" data-stock-delta="-1" data-id="${p.id}" ${soldOut ? "disabled" : ""}>−</button>
+                <span class="stock-val">${p.stock}</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-stock-delta="1" data-id="${p.id}">+</button>
+              </div>
+              <div class="price-wrap" style="display:flex;gap:0.35rem;align-items:center">
+                <input class="price-input" type="number" step="0.01" min="0" value="${Number(p.price).toFixed(2)}" data-price-id="${p.id}" />
+                <button type="button" class="btn btn-ghost btn-sm" data-save-price="${p.id}">$</button>
+              </div>
+              <div class="row-actions" style="display:flex;gap:0.35rem">
+                <button type="button" class="btn btn-danger btn-sm" data-mark-out="${p.id}" ${soldOut ? "disabled" : ""}>Agotado</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-delete-id="${p.id}" title="Eliminar">🗑</button>
+              </div>
+            </div>
+          `;
+        }).join("") || `<p class="muted">Aún no hay productos en Supabase.</p>`;
+      }
+
+      function renderReservations() {
+        $("resCount").textContent = `${reservations.length} reserva${reservations.length === 1 ? "" : "s"}`;
+        const statusPill = {
+          pending: `<span class="pill pill-warn">Pendiente 24h</span>`,
+          confirmed: `<span class="pill pill-ok">Pagada / Confirmada</span>`,
+          shipped: `<span class="pill pill-info">Enviada / Entregada</span>`,
+          cancelled: `<span class="pill pill-out">Cancelada</span>`
+        };
+        $("reservationList").innerHTML = reservations.map((r) => {
+          const items = Array.isArray(r.items) ? r.items : [];
+          const when = new Date(r.created_at).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+          const cancelled = r.status === "cancelled";
+          return `
+            <div class="res-card">
+              <div class="res-head">
+                <div>
+                  <strong class="mono">${r.order_num}</strong> · ${r.customer_name}
+                  <div class="p-meta">${when} · ${r.customer_email} · ${r.customer_phone || ""}</div>
+                </div>
+                <div style="display:flex;gap:0.5rem;align-items:center">
+                  ${statusPill[r.status] || r.status}
+                  <strong class="mono">${money(r.total)}</strong>
+                </div>
+              </div>
+              <div class="res-items">
+                ${items.map((it) => `<div>${it.qty}× ${it.title} — <span class="mono">${money(it.price * it.qty)}</span></div>`).join("")}
+                <div class="p-meta" style="margin-top:0.35rem">${r.address || ""} • Pago: ${r.payment_method || ""} • Notas: ${r.notes || "N/A"}</div>
+              </div>
+              <div class="res-actions">
+                <button type="button" class="btn btn-emerald btn-sm" data-res-status="confirmed" data-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Confirmar Pago</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-res-status="shipped" data-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Marcar Enviado</button>
+                <button type="button" class="btn btn-danger btn-sm" data-cancel-order="${r.order_num}" ${cancelled ? "disabled" : ""}>Cancelar y Restaurar Stock</button>
+              </div>
+            </div>
+          `;
+        }).join("") || `<p class="muted">Aún no hay reservas registradas.</p>`;
+      }
+
+      // Events
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const tab = btn.dataset.tab;
+          ["inventory", "reservations", "add"].forEach((t) => { $(`tab-${t}`).hidden = t !== tab; });
+        });
+      });
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        $("loginMsg").textContent = "";
+        $("loginBtn").disabled = true;
+        try {
+          const data = await api("/auth/v1/token?grant_type=password", {
+            method: "POST",
+            body: JSON.stringify({
+              email: $("loginEmail").value.trim(),
+              password: $("loginPassword").value
+            })
+          });
+          saveSession(data);
+          showView("admin");
+          await loadAll();
+        } catch (err) {
+          $("loginMsg").textContent = err.message || "Credenciales inválidas.";
+        } finally {
+          $("loginBtn").disabled = false;
+        }
+      });
+
+      $("logoutBtn").addEventListener("click", () => {
+        saveSession(null);
+        showView("login");
+      });
+
+      $("refreshBtn").addEventListener("click", loadAll);
+      $("refreshResBtn").addEventListener("click", loadAll);
+
+      $("productList").addEventListener("click", async (e) => {
+        const deltaBtn = e.target.closest("[data-stock-delta]");
+        if (deltaBtn) {
+          const id = deltaBtn.dataset.id;
+          const p = products.find((x) => x.id === id);
+          if (!p) return;
+          const next = Math.max(0, Number(p.stock) + Number(deltaBtn.dataset.stockDelta));
+          await api(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ stock: next, updated_at: new Date().toISOString() })
+          });
+          toast(`Stock actualizado: ${next}`);
+          await loadAll();
+          return;
+        }
+        const priceBtn = e.target.closest("[data-save-price]");
+        if (priceBtn) {
+          const id = priceBtn.dataset.savePrice;
+          const input = document.querySelector(`[data-price-id="${id}"]`);
+          const val = Math.max(0, Number(input.value || 0));
+          await api(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ price: val, updated_at: new Date().toISOString() })
+          });
+          toast(`Precio guardado: ${money(val)}`);
+          await loadAll();
+          return;
+        }
+        const outBtn = e.target.closest("[data-mark-out]");
+        if (outBtn) {
+          const id = outBtn.dataset.markOut;
+          await api(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ stock: 0, updated_at: new Date().toISOString() })
+          });
+          toast("Marcado como AGOTADO");
+          await loadAll();
+          return;
+        }
+        const delBtn = e.target.closest("[data-delete-id]");
+        if (delBtn) {
+          const id = delBtn.dataset.deleteId;
+          if (!confirm("¿Eliminar este producto permanentemente?")) return;
+          await api(`/rest/v1/products?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+          toast("Producto eliminado");
+          await loadAll();
+        }
+      });
+
+      $("reservationList").addEventListener("click", async (e) => {
+        const stBtn = e.target.closest("[data-res-status]");
+        if (stBtn) {
+          const order = stBtn.dataset.order;
+          const status = stBtn.dataset.resStatus;
+          await api(`/rest/v1/reservations?order_num=eq.${encodeURIComponent(order)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status, updated_at: new Date().toISOString() })
+          });
+          toast(`Reserva ${order} → ${status}`);
+          await loadAll();
+          return;
+        }
+        const cancelBtn = e.target.closest("[data-cancel-order]");
+        if (cancelBtn) {
+          const order = cancelBtn.dataset.cancelOrder;
+          if (!confirm(`¿Cancelar ${order} y devolver las unidades al stock?`)) return;
+          const res = await api("/rest/v1/rpc/cancel_reservation_and_restore", {
+            method: "POST",
+            body: JSON.stringify({ p_order_num: order })
+          });
+          if (res && res.ok) toast(`Reserva ${order} cancelada y stock restaurado`);
+          else toast(`Error: ${(res && res.error) || "no se pudo cancelar"}`);
+          await loadAll();
+        }
+      });
+
+      $("addProductForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const title = String(fd.get("title") || "").trim();
+        const setName = String(fd.get("set_name") || "").trim();
+        const cat = String(fd.get("category") || "raw");
+        const num = String(fd.get("card_number") || "").trim();
+        const badge = String(fd.get("badge") || "Near Mint").trim();
+        const grade = String(fd.get("grade") || "RAW NM").trim();
+        const desc = String(fd.get("description") || "").trim();
+        const id = slugify(`${cat}-${setName}-${title}-${Date.now().toString().slice(-4)}`);
+        const row = {
+          id,
+          category: cat,
+          featured: fd.get("featured") === "on",
+          is_one_of_one: fd.get("is_one_of_one") === "on",
+          stock: Math.max(0, Number(fd.get("stock") || 0)),
+          price: Math.max(0, Number(fd.get("price") || 0)),
+          image: String(fd.get("image") || "").trim(),
+          badge: { en: badge, es: badge },
+          title: { en: title, es: title },
+          subtitle: { en: `${grade} • ${setName}`, es: `${grade} • ${setName}` },
+          set_name: setName,
+          card_number: num,
+          language: { en: "English", es: "Inglés" },
+          grade,
+          condition: { en: grade, es: grade },
+          cert_number: String(fd.get("cert_number") || "").trim() || null,
+          finish: { en: "Holofoil", es: "Holofoil" },
+          description: { en: desc, es: desc }
+        };
+        try {
+          await api("/rest/v1/products", {
+            method: "POST",
+            body: JSON.stringify(row)
+          });
+          $("addMsg").className = "msg ok";
+          $("addMsg").textContent = "Producto guardado.";
+          e.target.reset();
+          toast("Producto agregado");
+          await loadAll();
+        } catch (err) {
+          $("addMsg").className = "msg err";
+          $("addMsg").textContent = err.message;
+        }
+      });
+
+      // Boot
+      if (!BASE || !ANON) {
+        showView("setup");
+      } else if (session && session.access_token) {
+        showView("admin");
+        loadAll().catch(() => showView("login"));
+      } else {
+        showView("login");
+      }
+    })();
+  </script>
+</body>
+</html>

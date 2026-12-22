@@ -22,6 +22,7 @@
       "btn.add": "Add",
       "btn.view": "Details",
       "btn.added": "In Cart",
+      "btn.soldOut": "Sold Out",
       "catalog.kicker": "LIVE VAULT INVENTORY",
       "catalog.title": "Shop Featured Collectibles",
       "filter.all": "All",
@@ -130,6 +131,7 @@
       "btn.add": "Agregar",
       "btn.view": "Detalles",
       "btn.added": "En carrito",
+      "btn.soldOut": "Agotado",
       "catalog.kicker": "INVENTARIO EN VIVO",
       "catalog.title": "Coleccionables Destacados",
       "filter.all": "Todo",
@@ -345,6 +347,84 @@
     return window.PRODUCTS.find((p) => p.id === id);
   }
 
+  function hasSupabase() {
+    const cfg = window.STORE_CONFIG || {};
+    return Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey && /^https:\/\//i.test(cfg.supabaseUrl));
+  }
+
+  function mapSupabaseRow(row) {
+    return {
+      id: row.id,
+      category: row.category || "raw",
+      featured: Boolean(row.featured),
+      isOneOfOne: Boolean(row.is_one_of_one),
+      stock: Math.max(0, Number(row.stock ?? 0)),
+      price: Number(row.price ?? 0),
+      compareAtPrice: row.compare_at_price != null ? Number(row.compare_at_price) : null,
+      image: row.image,
+      badge: row.badge || { en: "Near Mint", es: "Near Mint" },
+      title: row.title || { en: row.id, es: row.id },
+      subtitle: row.subtitle || { en: "", es: "" },
+      set: row.set_name || "",
+      cardNumber: row.card_number || "",
+      language: row.language || { en: "English", es: "Inglés" },
+      grade: row.grade || "RAW NM",
+      condition: row.condition || { en: "Raw — Near Mint", es: "Suelta — Near Mint" },
+      certNumber: row.cert_number || null,
+      finish: row.finish || { en: "Holofoil", es: "Holofoil" },
+      description: row.description || { en: "", es: "" }
+    };
+  }
+
+  async function loadLiveCatalog() {
+    if (!hasSupabase()) return;
+    const cfg = window.STORE_CONFIG;
+    try {
+      const url = `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/products?select=*&order=featured.desc,price.desc`;
+      const res = await fetch(url, {
+        headers: {
+          apikey: cfg.supabaseAnonKey
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length) {
+        window.PRODUCTS = rows.map(mapSupabaseRow);
+        // Clamp or drop any cart entries that exceed live stock
+        state.cart = state.cart
+          .map((entry) => {
+            const p = getProduct(entry.id);
+            if (!p || p.stock <= 0) return null;
+            return { ...entry, qty: Math.min(entry.qty, p.stock) };
+          })
+          .filter(Boolean);
+        saveCart();
+        renderProducts();
+        renderCart();
+      }
+    } catch {
+      // Fallback silently to static data/products.js
+    }
+  }
+
+  async function reserveOrderInSupabase(payload) {
+    const cfg = window.STORE_CONFIG;
+    const url = `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/reserve_order`;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        apikey: cfg.supabaseAnonKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.message || "Supabase RPC failed");
+    }
+    return data;
+  }
+
   function showToast(msg) {
     const region = document.getElementById("toastRegion");
     const toast = document.createElement("div");
@@ -412,19 +492,25 @@
     }
 
     grid.innerHTML = items.map((p) => {
+      const soldOut = Number(p.stock) <= 0;
       const inCart = state.cart.find((c) => c.id === p.id);
-      const locked = p.isOneOfOne && inCart;
-      const stockLabel = p.isOneOfOne
-        ? "1 of 1"
-        : (state.lang === "es" ? `${p.stock} disp.` : `${p.stock} left`);
+      const maxReached = !soldOut && inCart && (p.isOneOfOne || inCart.qty >= p.stock);
+      const btnDisabled = soldOut || maxReached;
+      const stockLabel = soldOut
+        ? t("btn.soldOut")
+        : (p.isOneOfOne ? "1 of 1" : (state.lang === "es" ? `${p.stock} disp.` : `${p.stock} left`));
+      const btnLabel = soldOut
+        ? t("btn.soldOut")
+        : (maxReached ? t("btn.added") : t("btn.add"));
 
       return `
-        <article class="product-card">
+        <article class="product-card${soldOut ? " product-card-soldout" : ""}">
           <div class="product-media" data-quick-view="${p.id}" role="button" tabindex="0" aria-label="View ${p.title[state.lang]}">
             <div class="card-badges">
               <span class="badge badge-grade">${p.badge[state.lang]}</span>
-              <span class="badge badge-stock">${stockLabel}</span>
+              <span class="badge ${soldOut ? "badge-soldout" : "badge-stock"}">${stockLabel}</span>
             </div>
+            ${soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : ""}
             <img src="${p.image}" alt="${p.title[state.lang]}" loading="lazy" />
           </div>
           <div class="product-body">
@@ -438,8 +524,8 @@
               </div>
               <div class="card-actions">
                 <button type="button" class="btn btn-secondary btn-sm" data-quick-view="${p.id}">${t("btn.view")}</button>
-                <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" ${locked ? "disabled" : ""}>
-                  ${locked ? t("btn.added") : t("btn.add")}
+                <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" ${btnDisabled ? "disabled" : ""}>
+                  ${btnLabel}
                 </button>
               </div>
             </div>
@@ -452,6 +538,10 @@
   function addToCart(id) {
     const product = getProduct(id);
     if (!product) return;
+    if (Number(product.stock) <= 0) {
+      showToast(state.lang === "es" ? "Este artículo ya está agotado." : "This item is sold out.");
+      return;
+    }
 
     const existing = state.cart.find((item) => item.id === id);
     if (existing) {
@@ -604,13 +694,22 @@
       }
     ];
 
+    const soldOut = Number(p.stock) <= 0;
+    const stockBadge = soldOut
+      ? (L === "es" ? "AGOTADO" : "SOLD OUT")
+      : (p.isOneOfOne ? "1 OF 1" : `${p.stock} IN STOCK`);
+    const qvAddLabel = soldOut
+      ? t("btn.soldOut")
+      : (locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart"));
+
     document.getElementById("productModalContent").innerHTML = `
       <div class="qv-grid">
-        <div class="qv-media">
+        <div class="qv-media${soldOut ? " product-card-soldout" : ""}">
+          ${soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : ""}
           <img src="${p.image}" alt="${p.title[L]}" />
         </div>
         <div class="qv-details">
-          <span class="eyebrow-mini">${p.badge[L]} • ${p.isOneOfOne ? "1 OF 1" : `${p.stock} IN STOCK`}</span>
+          <span class="eyebrow-mini${soldOut ? " qv-soldout-pill" : ""}">${p.badge[L]} • ${stockBadge}</span>
           <h2 id="modalProductTitle">${p.title[L]}</h2>
           <p class="product-sub">${p.subtitle[L]}</p>
           <p class="qv-desc">${p.description[L]}</p>
@@ -625,11 +724,11 @@
               ${p.compareAtPrice ? `<span class="price-compare">${formatUSD(p.compareAtPrice)}</span>` : ""}
             </div>
             <div class="qv-actions">
-              <button type="button" class="btn btn-primary" id="qvAddBtn" ${locked ? "disabled" : ""}>
-                ${locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart")}
+              <button type="button" class="btn btn-primary" id="qvAddBtn" ${soldOut || locked ? "disabled" : ""}>
+                ${qvAddLabel}
               </button>
-              <button type="button" class="btn btn-secondary" id="qvReserveBtn">
-                ${L === "es" ? "Reservar 24 hrs" : "Reserve (24h Hold)"}
+              <button type="button" class="btn btn-secondary" id="qvReserveBtn" ${soldOut ? "disabled" : ""}>
+                ${soldOut ? t("btn.soldOut") : (L === "es" ? "Reservar 24 hrs" : "Reserve (24h Hold)")}
               </button>
             </div>
           </div>
@@ -639,11 +738,13 @@
 
     document.getElementById("productModalBackdrop").hidden = false;
     document.getElementById("qvAddBtn").addEventListener("click", () => {
+      if (soldOut) return;
       addToCart(p.id);
       document.getElementById("productModalBackdrop").hidden = true;
       openCart();
     });
     document.getElementById("qvReserveBtn").addEventListener("click", () => {
+      if (soldOut) return;
       if (!locked) addToCart(p.id);
       document.getElementById("productModalBackdrop").hidden = true;
       openCheckout();
@@ -864,6 +965,41 @@
     submitBtn.textContent = state.lang === "es" ? "Reservando..." : "Reserving...";
 
     try {
+      // If Supabase is connected, reserve atomically & auto-deduct stock first!
+      if (hasSupabase()) {
+        const rpcResult = await reserveOrderInSupabase({
+          p_order_num: orderNum,
+          p_customer_name: fullName,
+          p_customer_email: email,
+          p_customer_phone: phone,
+          p_delivery_method: isPickup ? "pickup" : "shipping",
+          p_address: deliveryLabel,
+          p_payment_method: payMethod,
+          p_notes: notes,
+          p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })),
+          p_subtotal: subtotal,
+          p_shipping: shipping,
+          p_tax: estTax,
+          p_total: grand
+        });
+        if (!rpcResult || !rpcResult.ok) {
+          await loadLiveCatalog();
+          fb.classList.add("error");
+          if (rpcResult && rpcResult.error === "INSUFFICIENT_STOCK") {
+            fb.textContent = state.lang === "es"
+              ? `Stock actualizado: "${rpcResult.title}" solo tiene ${rpcResult.available} disponible(s). Revisa tu carrito.`
+              : `Stock updated: "${rpcResult.title}" only has ${rpcResult.available} left. Please review your cart.`;
+          } else {
+            fb.textContent = state.lang === "es"
+              ? "Uno de los artículos ya no está disponible. Actualizamos el inventario."
+              : "One or more items are no longer available. Inventory has been refreshed.";
+          }
+          showToast(state.lang === "es" ? "Inventario actualizado" : "Stock updated");
+          return;
+        }
+        await loadLiveCatalog();
+      }
+
       await submitToWeb3Forms({
         subject: `[Pokemaster-TCG] 24h Reservation ${orderNum} — ${fullName} (${formatUSD(grand)})`,
         replyto: email,
@@ -956,6 +1092,41 @@
     submitBtn.textContent = state.lang === "es" ? "Enviando..." : "Sending...";
 
     try {
+      // If Supabase is connected, reserve atomically & auto-deduct stock first!
+      if (hasSupabase()) {
+        const rpcResult = await reserveOrderInSupabase({
+          p_order_num: orderNum,
+          p_customer_name: fullName,
+          p_customer_email: email,
+          p_customer_phone: phone,
+          p_delivery_method: isPickup ? "pickup" : "shipping",
+          p_address: deliveryLabel,
+          p_payment_method: payMethod,
+          p_notes: notes,
+          p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })),
+          p_subtotal: subtotal,
+          p_shipping: shipping,
+          p_tax: estTax,
+          p_total: grand
+        });
+        if (!rpcResult || !rpcResult.ok) {
+          await loadLiveCatalog();
+          fb.classList.add("error");
+          if (rpcResult && rpcResult.error === "INSUFFICIENT_STOCK") {
+            fb.textContent = state.lang === "es"
+              ? `Stock actualizado: "${rpcResult.title}" solo tiene ${rpcResult.available} disponible(s). Revisa tu carrito.`
+              : `Stock updated: "${rpcResult.title}" only has ${rpcResult.available} left. Please review your cart.`;
+          } else {
+            fb.textContent = state.lang === "es"
+              ? "Uno de los artículos ya no está disponible. Actualizamos el inventario."
+              : "One or more items are no longer available. Inventory has been refreshed.";
+          }
+          showToast(state.lang === "es" ? "Inventario actualizado" : "Stock updated");
+          return;
+        }
+        await loadLiveCatalog();
+      }
+
       await submitToWeb3Forms({
         subject: `[Pokemaster-TCG] Quote Request — ${item || "New Card"}`,
         replyto: String(formData.get("email") || "").trim(),
@@ -998,6 +1169,41 @@
     submitBtn.disabled = true;
 
     try {
+      // If Supabase is connected, reserve atomically & auto-deduct stock first!
+      if (hasSupabase()) {
+        const rpcResult = await reserveOrderInSupabase({
+          p_order_num: orderNum,
+          p_customer_name: fullName,
+          p_customer_email: email,
+          p_customer_phone: phone,
+          p_delivery_method: isPickup ? "pickup" : "shipping",
+          p_address: deliveryLabel,
+          p_payment_method: payMethod,
+          p_notes: notes,
+          p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })),
+          p_subtotal: subtotal,
+          p_shipping: shipping,
+          p_tax: estTax,
+          p_total: grand
+        });
+        if (!rpcResult || !rpcResult.ok) {
+          await loadLiveCatalog();
+          fb.classList.add("error");
+          if (rpcResult && rpcResult.error === "INSUFFICIENT_STOCK") {
+            fb.textContent = state.lang === "es"
+              ? `Stock actualizado: "${rpcResult.title}" solo tiene ${rpcResult.available} disponible(s). Revisa tu carrito.`
+              : `Stock updated: "${rpcResult.title}" only has ${rpcResult.available} left. Please review your cart.`;
+          } else {
+            fb.textContent = state.lang === "es"
+              ? "Uno de los artículos ya no está disponible. Actualizamos el inventario."
+              : "One or more items are no longer available. Inventory has been refreshed.";
+          }
+          showToast(state.lang === "es" ? "Inventario actualizado" : "Stock updated");
+          return;
+        }
+        await loadLiveCatalog();
+      }
+
       await submitToWeb3Forms({
         subject: "[Pokemaster-TCG] New Drop List Subscriber",
         replyto: email,
@@ -1059,4 +1265,5 @@
 
   setupHoloTilt();
   applyTranslations();
+  loadLiveCatalog();
 })();
