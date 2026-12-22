@@ -245,7 +245,7 @@
               </svg>
             </div>
             <h3 data-i18n="standards.c4.title">Trusted US Checkout</h3>
-            <p data-i18n="standards.c4.desc">Built to connect directly with Stripe, Apple Pay, Google Pay, and PayPal with transparent USD pricing and automatic state sales tax.</p>
+            <p data-i18n="standards.c4.desc">Pay safely via Venmo or Zelle with transparent USD pricing and automatic state sales tax.</p>
           </article>
         </div>
       </div>
@@ -265,7 +265,7 @@
             <div class="tier-box">
               <span class="mono tier-rate">Up to 75%</span>
               <strong data-i18n="sell.tier1Title">Direct Cash Payout</strong>
-              <span data-i18n="sell.tier1Desc">Via PayPal G&amp;S, Venmo, or Zelle upon receipt</span>
+              <span data-i18n="sell.tier1Desc">Via Venmo or Zelle upon receipt</span>
             </div>
             <div class="tier-box tier-highlight">
               <span class="mono tier-rate">Up to 85%</span>
@@ -421,11 +421,8 @@
       <div>
         <h4 data-i18n="footer.payments">Accepted Payments</h4>
         <div class="payment-badges">
-          <span>Visa</span>
-          <span>Mastercard</span>
-          <span>Amex</span>
-          <span>Apple Pay</span>
-          <span>PayPal</span>
+          <span>Venmo</span>
+          <span>Zelle</span>
         </div>
         <p class="footer-note" data-i18n="footer.taxNote">
           Prices shown in USD. Applicable US state sales tax calculated at checkout.
@@ -563,24 +560,12 @@
           <span class="group-label" data-i18n="checkout.payment">Preferred Payment Method (paid after confirmation)</span>
           <div class="pay-options pay-options-wrap">
             <label class="pay-option">
-              <input type="radio" name="payMethod" value="PayPal G&S" checked />
-              <span>PayPal G&amp;S</span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="Venmo Business" />
+              <input type="radio" name="payMethod" value="Venmo" checked />
               <span>Venmo</span>
             </label>
             <label class="pay-option">
               <input type="radio" name="payMethod" value="Zelle" />
               <span>Zelle</span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="Card / Apple Pay Link" />
-              <span>Card / Apple Pay</span>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="payMethod" value="Cash (San Diego Pickup)" />
-              <span data-i18n="checkout.payCash">Cash (Pickup)</span>
             </label>
           </div>
         </div>

@@ -44,12 +44,12 @@
       "standards.c3.title": "Fast US Insured Shipping",
       "standards.c3.desc": "Dispatched from San Diego, CA within 24–48 business hours via USPS Ground Advantage or Priority Mail with tracking and optional signature over $250.",
       "standards.c4.title": "Trusted US Checkout",
-      "standards.c4.desc": "Built to connect directly with Stripe, Apple Pay, Google Pay, and PayPal with transparent USD pricing and automatic state sales tax.",
+      "standards.c4.desc": "Pay safely via Venmo or Zelle with transparent USD pricing and automatic state sales tax.",
       "sell.kicker": "BUYLIST & TRADE-INS",
       "sell.title": "Sell or Trade Your Cards for Top Value",
       "sell.desc": "Looking to move raw singles, graded slabs, or sealed booster boxes? Submit your list for a fast quote within 24 hours.",
       "sell.tier1Title": "Direct Cash Payout",
-      "sell.tier1Desc": "Via PayPal G&S, Venmo, or Zelle upon receipt",
+      "sell.tier1Desc": "Via Venmo or Zelle upon receipt",
       "sell.tier2Title": "Store Trade Credit",
       "sell.tier2Desc": "Extra +10% bonus toward anything in our vault",
       "sell.formTitle": "Request a Free Quote",
@@ -153,12 +153,12 @@
       "standards.c3.title": "Envío Rápido Asegurado en EE. UU.",
       "standards.c3.desc": "Despacho desde San Diego, CA en 24–48 horas hábiles por USPS Ground Advantage o Priority Mail con rastreo y firma opcional desde $250.",
       "standards.c4.title": "Pagos Seguros en EE. UU.",
-      "standards.c4.desc": "Lista para conectarse con Stripe, Apple Pay, Google Pay y PayPal en USD con cálculo de sales tax por estado.",
+      "standards.c4.desc": "Paga de forma rápida y segura vía Venmo o Zelle en USD con cálculo de sales tax por estado.",
       "sell.kicker": "COMPRA E INTERCAMBIOS",
       "sell.title": "Vende o intercambia tus cartas al mejor valor",
       "sell.desc": "¿Tienes cartas sueltas, slabs graduados o booster boxes selladas? Envíanos tu lista y recibe cotización en 24 horas.",
       "sell.tier1Title": "Pago en Efectivo",
-      "sell.tier1Desc": "Vía PayPal G&S, Venmo o Zelle al recibir",
+      "sell.tier1Desc": "Vía Venmo o Zelle al recibir",
       "sell.tier2Title": "Crédito en Tienda",
       "sell.tier2Desc": "Bono extra de +10% para usar en nuestro inventario",
       "sell.formTitle": "Solicita una Cotización Gratis",
@@ -271,7 +271,7 @@
         html: `
           <p>We collect only the information needed to fulfill orders, send tracking updates, respond to buylist quotes, and deliver optional drop alerts you subscribe to.</p>
           <h4>Payments</h4>
-          <p>When live checkout is connected (Stripe / Shopify / PayPal), payment details are processed directly by PCI-compliant providers and never stored on this site.</p>
+          <p>Payments are completed directly via Venmo or Zelle after order confirmation. No card or bank numbers are ever collected or stored on this site.</p>
           <h4>Data Rights</h4>
           <p>We never sell personal information. To update or delete your contact details (including CCPA/CPRA requests for California residents), email <code>${window.STORE_CONFIG.supportEmail}</code>.</p>
         `
@@ -281,7 +281,7 @@
         html: `
           <p>Recopilamos solo los datos necesarios para procesar pedidos, enviar números de rastreo, responder cotizaciones y enviar alertas opcionales de drops.</p>
           <h4>Pagos</h4>
-          <p>Al conectar el checkout real (Stripe / Shopify / PayPal), los datos de tarjeta son procesados por proveedores certificados PCI y nunca se guardan en este sitio.</p>
+          <p>Los pagos se completan directamente vía Venmo o Zelle tras confirmar tu reserva. Nunca solicitamos ni almacenamos datos bancarios o de tarjeta en este sitio.</p>
           <h4>Tus Derechos</h4>
           <p>No vendemos información personal. Para solicitudes de eliminación o acceso (incluyendo CCPA en California), escribe a <code>${window.STORE_CONFIG.supportEmail}</code>.</p>
         `
@@ -1092,41 +1092,6 @@
     submitBtn.textContent = state.lang === "es" ? "Enviando..." : "Sending...";
 
     try {
-      // If Supabase is connected, reserve atomically & auto-deduct stock first!
-      if (hasSupabase()) {
-        const rpcResult = await reserveOrderInSupabase({
-          p_order_num: orderNum,
-          p_customer_name: fullName,
-          p_customer_email: email,
-          p_customer_phone: phone,
-          p_delivery_method: isPickup ? "pickup" : "shipping",
-          p_address: deliveryLabel,
-          p_payment_method: payMethod,
-          p_notes: notes,
-          p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })),
-          p_subtotal: subtotal,
-          p_shipping: shipping,
-          p_tax: estTax,
-          p_total: grand
-        });
-        if (!rpcResult || !rpcResult.ok) {
-          await loadLiveCatalog();
-          fb.classList.add("error");
-          if (rpcResult && rpcResult.error === "INSUFFICIENT_STOCK") {
-            fb.textContent = state.lang === "es"
-              ? `Stock actualizado: "${rpcResult.title}" solo tiene ${rpcResult.available} disponible(s). Revisa tu carrito.`
-              : `Stock updated: "${rpcResult.title}" only has ${rpcResult.available} left. Please review your cart.`;
-          } else {
-            fb.textContent = state.lang === "es"
-              ? "Uno de los artículos ya no está disponible. Actualizamos el inventario."
-              : "One or more items are no longer available. Inventory has been refreshed.";
-          }
-          showToast(state.lang === "es" ? "Inventario actualizado" : "Stock updated");
-          return;
-        }
-        await loadLiveCatalog();
-      }
-
       await submitToWeb3Forms({
         subject: `[Pokemaster-TCG] Quote Request — ${item || "New Card"}`,
         replyto: String(formData.get("email") || "").trim(),
@@ -1169,41 +1134,6 @@
     submitBtn.disabled = true;
 
     try {
-      // If Supabase is connected, reserve atomically & auto-deduct stock first!
-      if (hasSupabase()) {
-        const rpcResult = await reserveOrderInSupabase({
-          p_order_num: orderNum,
-          p_customer_name: fullName,
-          p_customer_email: email,
-          p_customer_phone: phone,
-          p_delivery_method: isPickup ? "pickup" : "shipping",
-          p_address: deliveryLabel,
-          p_payment_method: payMethod,
-          p_notes: notes,
-          p_items: state.cart.map((c) => ({ id: c.id, qty: c.qty })),
-          p_subtotal: subtotal,
-          p_shipping: shipping,
-          p_tax: estTax,
-          p_total: grand
-        });
-        if (!rpcResult || !rpcResult.ok) {
-          await loadLiveCatalog();
-          fb.classList.add("error");
-          if (rpcResult && rpcResult.error === "INSUFFICIENT_STOCK") {
-            fb.textContent = state.lang === "es"
-              ? `Stock actualizado: "${rpcResult.title}" solo tiene ${rpcResult.available} disponible(s). Revisa tu carrito.`
-              : `Stock updated: "${rpcResult.title}" only has ${rpcResult.available} left. Please review your cart.`;
-          } else {
-            fb.textContent = state.lang === "es"
-              ? "Uno de los artículos ya no está disponible. Actualizamos el inventario."
-              : "One or more items are no longer available. Inventory has been refreshed.";
-          }
-          showToast(state.lang === "es" ? "Inventario actualizado" : "Stock updated");
-          return;
-        }
-        await loadLiveCatalog();
-      }
-
       await submitToWeb3Forms({
         subject: "[Pokemaster-TCG] New Drop List Subscriber",
         replyto: email,
