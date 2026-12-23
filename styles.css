@@ -94,6 +94,12 @@ code {
 
 .announcement-inner p {
   margin: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.announcement-inner p.announcement-fade {
+  opacity: 0;
+  transform: translateY(-2px);
 }
 
 .pulse-dot {
@@ -249,6 +255,24 @@ code {
 
 .main-nav a:hover {
   color: var(--text);
+}
+
+.nav-vault-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--gold-bright) !important;
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.nav-vault-pill:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: var(--gold-bright);
 }
 
 .header-actions {
@@ -847,6 +871,160 @@ code {
   color: var(--text-dim);
 }
 
+/* The Vault 3D Showcase */
+.vault-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 58%),
+    linear-gradient(180deg, rgba(11, 17, 32, 0.92), var(--bg));
+  border-block: 1px solid rgba(251, 191, 36, 0.18);
+}
+
+.vault-glow {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.08) 55%, transparent 72%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.vault-header {
+  position: relative;
+  z-index: 1;
+}
+
+.vault-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.65rem;
+}
+
+.vault-card-stage {
+  perspective: 1100px;
+}
+
+.vault-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(23, 32, 51, 0.96), rgba(7, 11, 20, 0.98));
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58), 0 0 32px rgba(245, 158, 11, 0.08);
+}
+
+.vault-card-stage:hover .holo-sheen {
+  opacity: 1;
+}
+
+.vault-card-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.vault-rank-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  padding: 0.24rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+}
+
+.vault-card-media {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 4 / 4.4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.vault-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65));
+}
+
+.vault-card-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.vault-card-footer h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  line-height: 1.25;
+}
+
+.vault-card-buy {
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vault-price {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.set-select {
+  max-width: 220px;
+}
+
+.collectr-trust-pill {
+  margin-top: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.09);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+  font-size: 0.84rem;
+}
+
+.collectr-trust-pill svg {
+  flex-shrink: 0;
+  color: var(--cyan);
+}
+
+.collectr-trust-pill strong {
+  color: #f8fafc;
+}
+
 /* Sections */
 .section {
   padding: 4.5rem 0;
@@ -1440,6 +1618,46 @@ label input:focus, label select:focus {
 
 .footer-google-link:hover {
   text-decoration: underline;
+}
+
+.footer-social-block {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-social-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.social-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+
+.social-icon-btn:hover {
+  color: var(--gold-bright);
+  border-color: rgba(251, 191, 36, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.18);
 }
 
 /* Newsletter */
@@ -2118,7 +2336,7 @@ label input:focus, label select:focus {
     justify-content: center;
   }
 
-  .product-grid {
+  .product-grid, .vault-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -2153,8 +2371,13 @@ label input:focus, label select:focus {
     display: none;
   }
 
-  .product-grid, .reviews-grid, .standards-grid, .qv-grid, .footer-grid {
+  .product-grid, .vault-grid, .reviews-grid, .standards-grid, .qv-grid, .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .set-select {
+    max-width: none;
+    flex: 1;
   }
 
   .form-row, .form-row-3, .payout-tiers {

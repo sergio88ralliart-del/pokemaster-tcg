@@ -2,6 +2,7 @@
   const I18N = {
     en: {
       announcement: "Free Insured USPS Shipping on US Orders $150+ • Ships Within 24–48 Hrs • 100% Authentic Guaranteed",
+      "nav.vault": "✦ The Vault",
       "nav.inventory": "Inventory",
       "nav.standards": "Protection",
       "nav.sell": "Sell / Trade",
@@ -19,6 +20,9 @@
       "anniv.badge": "30th Anniversary",
       "anniv.title": "30 Years of Legends",
       "anniv.desc": "Celebrating the iconic 30th Anniversary set — rare chases, sealed drops & vault-grade pulls.",
+      "vault.kicker": "CURATED GRAILS • 3D SHOWCASE",
+      "vault.title": "The <span class=\"text-gradient\">Vault</span>",
+      "vault.desc": "Our top authenticated slabs & sealed drops currently in stock — hover or touch to inspect the holo shine.",
       "btn.add": "Add",
       "btn.view": "Details",
       "btn.added": "In Cart",
@@ -30,6 +34,7 @@
       "filter.raw": "Raw Singles",
       "filter.sealed": "Sealed Boxes",
       "filter.bundles": "Vault Bundles",
+      "filter.allSets": "All Sets",
       "search.placeholder": "Search card, set, grade...",
       "sort.featured": "Sort: Featured",
       "sort.priceAsc": "Price: Low to High",
@@ -52,6 +57,7 @@
       "sell.tier1Desc": "Via Venmo or Zelle upon receipt",
       "sell.tier2Title": "Store Trade Credit",
       "sell.tier2Desc": "Extra +10% bonus toward anything in our vault",
+      "sell.collectrNote": "Valued transparently using live <strong>Collectr</strong> &amp; real market data.",
       "sell.formTitle": "Request a Free Quote",
       "sell.name": "Your Name",
       "sell.email": "Email",
@@ -60,7 +66,8 @@
       "sell.type": "Preference",
       "sell.optTrade": "Trade Credit (85%)",
       "sell.optCash": "Cash Payout (75%)",
-      "sell.notes": "Asking Price / Photo Link (optional)",
+      "sell.notes": "Collectr Portfolio / Photo Link / Asking Price (optional)",
+      "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
       "sell.submit": "Submit Quote Request",
       "reviews.kicker": "VERIFIED US BUYERS",
       "reviews.title": "Trusted by Fellow Collectors",
@@ -77,6 +84,7 @@
       "drop.cta": "Join Drop List",
       "footer.about": "Independent collectible trading card store based in San Diego, California. Every item is carefully inspected, securely packed, and shipped with tracking.",
       "footer.googleReview": "★ Review us on Google",
+      "footer.follow": "Follow Us",
       "footer.shop": "Shop",
       "footer.policies": "Store Policies (US)",
       "footer.payments": "Accepted Payments",
@@ -114,6 +122,7 @@
     },
     es: {
       announcement: "Envío USPS asegurado GRATIS en EE. UU. desde $150+ • Despacho en 24–48 hrs • 100% Autenticidad Garantizada",
+      "nav.vault": "✦ The Vault",
       "nav.inventory": "Inventario",
       "nav.standards": "Protección",
       "nav.sell": "Vender / Trade",
@@ -131,6 +140,9 @@
       "anniv.badge": "30.º Aniversario",
       "anniv.title": "30 Años de Leyendas",
       "anniv.desc": "Celebrando el icónico set del 30.º aniversario: cartas chase, cajas selladas y joyas para colección.",
+      "vault.kicker": "PIEZAS DESTACADAS • VITRINA 3D",
+      "vault.title": "The <span class=\"text-gradient\">Vault</span>",
+      "vault.desc": "Nuestros slabs y sellados más valiosos en stock — mueve el cursor o desliza para ver el brillo holográfico.",
       "btn.add": "Agregar",
       "btn.view": "Detalles",
       "btn.added": "En carrito",
@@ -142,6 +154,7 @@
       "filter.raw": "Cartas Sueltas",
       "filter.sealed": "Cajas Selladas",
       "filter.bundles": "Bundles Vault",
+      "filter.allSets": "Todos los Sets",
       "search.placeholder": "Buscar carta, set, grado...",
       "sort.featured": "Orden: Destacados",
       "sort.priceAsc": "Precio: Menor a Mayor",
@@ -164,6 +177,7 @@
       "sell.tier1Desc": "Vía Venmo o Zelle al recibir",
       "sell.tier2Title": "Crédito en Tienda",
       "sell.tier2Desc": "Bono extra de +10% para usar en nuestro inventario",
+      "sell.collectrNote": "Valuación transparente basada en datos reales de <strong>Collectr</strong> y mercado.",
       "sell.formTitle": "Solicita una Cotización Gratis",
       "sell.name": "Tu Nombre",
       "sell.email": "Correo Electrónico",
@@ -172,7 +186,8 @@
       "sell.type": "Preferencia",
       "sell.optTrade": "Crédito en Tienda (85%)",
       "sell.optCash": "Pago en Efectivo (75%)",
-      "sell.notes": "Precio esperado / Link de fotos (opcional)",
+      "sell.notes": "Link de Collectr / Fotos / Precio esperado (opcional)",
+      "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
       "sell.submit": "Enviar Solicitud",
       "reviews.kicker": "COMPRADORES VERIFICADOS EN EE. UU.",
       "reviews.title": "La confianza de otros coleccionistas",
@@ -189,6 +204,7 @@
       "drop.cta": "Unirme a la Lista",
       "footer.about": "Tienda independiente de cartas coleccionables ubicada en San Diego, California. Cada artículo es inspeccionado, empacado con protección y enviado con rastreo.",
       "footer.googleReview": "★ Déjanos tu reseña en Google",
+      "footer.follow": "Síguenos",
       "footer.shop": "Tienda",
       "footer.policies": "Políticas (EE. UU.)",
       "footer.payments": "Métodos de Pago",
@@ -317,9 +333,29 @@
     }
   };
 
+  const ANNOUNCEMENTS = {
+    en: [
+      "Free Insured USPS Shipping on US Orders $150+ • Ships Within 24–48 Hrs • 100% Authentic Guaranteed",
+      "🎁 Free Collector Gift With Every Order • Armor-Plated Packaging Included",
+      "🔥 New in The Vault: PSA 8 & PSA 9 Graded Slabs + 30th Celebration Drops",
+      "📍 Local Pickup in San Diego, CA • Fast Venmo & Zelle Checkout"
+    ],
+    es: [
+      "Envío USPS asegurado GRATIS en EE. UU. desde $150+ • Despacho en 24–48 hrs • 100% Autenticidad Garantizada",
+      "🎁 Regalo coleccionable GRATIS en cada pedido • Empaque ultra protegido incluido",
+      "🔥 Nuevo en The Vault: Slabs graduados PSA 8 y PSA 9 + Drops del 30.º Aniversario",
+      "📍 Pickup local en San Diego, CA • Pagos rápidos por Venmo y Zelle"
+    ]
+  };
+
+  let announcementIdx = 0;
+  let announcementTimer = null;
+  let announcementPaused = false;
+
   const state = {
     lang: localStorage.getItem("pokemaster_tcg_lang") || "en",
     category: "all",
+    set: "all",
     search: "",
     sort: "featured",
     cart: loadCart()
@@ -405,6 +441,8 @@
           })
           .filter(Boolean);
         saveCart();
+        populateSetFilter();
+        renderVault();
         renderProducts();
         renderCart();
       }
@@ -444,6 +482,105 @@
     }, 2400);
   }
 
+  function updateAnnouncementText(fade) {
+    const el = document.getElementById("announcementText");
+    if (!el) return;
+    const msgs = ANNOUNCEMENTS[state.lang] || ANNOUNCEMENTS.en;
+    const text = msgs[announcementIdx % msgs.length];
+    if (!fade) {
+      el.textContent = text;
+      return;
+    }
+    el.classList.add("announcement-fade");
+    setTimeout(() => {
+      el.textContent = text;
+      el.classList.remove("announcement-fade");
+    }, 220);
+  }
+
+  function startAnnouncementRotation() {
+    const bar = document.getElementById("announcementBar");
+    if (bar && !bar.dataset.bound) {
+      bar.dataset.bound = "1";
+      bar.addEventListener("pointerenter", () => { announcementPaused = true; });
+      bar.addEventListener("pointerleave", () => { announcementPaused = false; });
+    }
+    if (announcementTimer) clearInterval(announcementTimer);
+    announcementTimer = setInterval(() => {
+      if (announcementPaused) return;
+      const msgs = ANNOUNCEMENTS[state.lang] || ANNOUNCEMENTS.en;
+      announcementIdx = (announcementIdx + 1) % msgs.length;
+      updateAnnouncementText(true);
+    }, 4500);
+  }
+
+  function populateSetFilter() {
+    const select = document.getElementById("setFilterSelect");
+    if (!select) return;
+    const counts = {};
+    window.PRODUCTS.forEach((p) => {
+      if (!p.set) return;
+      counts[p.set] = (counts[p.set] || 0) + 1;
+    });
+    const sets = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+    if (state.set !== "all" && !counts[state.set]) {
+      state.set = "all";
+    }
+    select.innerHTML = `<option value="all">${t("filter.allSets")} (${window.PRODUCTS.length})</option>` +
+      sets.map((s) => `<option value="${s.replace(/"/g, "&quot;")}">${s} (${counts[s]})</option>`).join("");
+    select.value = state.set;
+  }
+
+  function renderVault() {
+    const grid = document.getElementById("vaultGrid");
+    if (!grid) return;
+    const grails = window.PRODUCTS
+      .filter((p) => Number(p.stock) > 0)
+      .slice()
+      .sort((a, b) => b.price - a.price)
+      .slice(0, 3);
+
+    if (!grails.length) {
+      grid.innerHTML = "";
+      return;
+    }
+
+    const L = state.lang;
+    grid.innerHTML = grails.map((p, idx) => {
+      const inCart = state.cart.find((c) => c.id === p.id);
+      const locked = inCart && (p.isOneOfOne || inCart.qty >= p.stock);
+      const rankLabel = L === "es" ? `TOP #${idx + 1} VAULT` : `#${idx + 1} VAULT GRAIL`;
+      return `
+        <div class="vault-card-stage" data-tilt>
+          <article class="holo-card-frame vault-card">
+            <div class="holo-sheen" aria-hidden="true"></div>
+            <div class="vault-card-top">
+              <span class="vault-rank-pill">${rankLabel}</span>
+              <span class="badge badge-grade">${p.badge[L]}</span>
+            </div>
+            <div class="vault-card-media" data-quick-view="${p.id}" role="button" tabindex="0" aria-label="View ${p.title[L]}">
+              <img src="${p.image}" alt="${p.title[L]}" loading="lazy" />
+            </div>
+            <div class="vault-card-footer">
+              <span class="product-set">${p.set} • ${p.cardNumber}</span>
+              <h3>${p.title[L]}</h3>
+              <div class="vault-card-buy">
+                <span class="mono vault-price">${formatUSD(p.price)}</span>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" data-quick-view="${p.id}">${t("btn.view")}</button>
+                  <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" ${locked ? "disabled" : ""}>
+                    ${locked ? t("btn.added") : t("btn.add")}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }).join("");
+    setupHoloTilt();
+  }
+
   function applyTranslations() {
     document.documentElement.lang = state.lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -456,6 +593,9 @@
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
     });
+    updateAnnouncementText(false);
+    populateSetFilter();
+    renderVault();
     renderProducts();
     renderCart();
   }
@@ -464,11 +604,12 @@
     const q = state.search.trim().toLowerCase();
     const list = window.PRODUCTS.filter((p) => {
       const matchCat = state.category === "all" || p.category === state.category;
+      const matchSet = state.set === "all" || p.set === state.set;
       const hay = [
         p.title.en, p.title.es, p.subtitle.en, p.subtitle.es,
         p.set, p.grade, p.cardNumber, p.language.en, p.language.es
       ].join(" ").toLowerCase();
-      return matchCat && (!q || hay.includes(q));
+      return matchCat && matchSet && (!q || hay.includes(q));
     });
 
     if (state.sort === "price-asc") {
@@ -566,6 +707,7 @@
     }
 
     saveCart();
+    renderVault();
     renderProducts();
     renderCart();
     showToast(state.lang === "es"
@@ -585,6 +727,7 @@
       entry.qty = next;
     }
     saveCart();
+    renderVault();
     renderProducts();
     renderCart();
   }
@@ -592,6 +735,7 @@
   function removeItem(id) {
     state.cart = state.cart.filter((c) => c.id !== id);
     saveCart();
+    renderVault();
     renderProducts();
     renderCart();
   }
@@ -829,23 +973,26 @@
   }
 
   function setupHoloTilt() {
-    const stage = document.querySelector("[data-tilt]");
-    if (!stage) return;
-    const card = stage.querySelector(".holo-card-frame");
-    stage.addEventListener("pointermove", (e) => {
-      const rect = stage.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-      const rx = (0.5 - y) * 14;
-      const ry = (x - 0.5) * 16;
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-      card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-      card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-    });
-    stage.addEventListener("pointerleave", () => {
-      card.style.setProperty("--rx", "0deg");
-      card.style.setProperty("--ry", "0deg");
+    document.querySelectorAll("[data-tilt]").forEach((stage) => {
+      if (stage.dataset.tiltBound === "1") return;
+      const card = stage.querySelector(".holo-card-frame");
+      if (!card) return;
+      stage.dataset.tiltBound = "1";
+      stage.addEventListener("pointermove", (e) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - y) * 14;
+        const ry = (x - 0.5) * 16;
+        card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        card.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      });
+      stage.addEventListener("pointerleave", () => {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
     });
   }
 
@@ -880,10 +1027,31 @@
     renderProducts();
   });
 
+  document.getElementById("setFilterSelect").addEventListener("change", (e) => {
+    state.set = e.target.value;
+    renderProducts();
+  });
+
   document.getElementById("sortSelect").addEventListener("change", (e) => {
     state.sort = e.target.value;
     renderProducts();
   });
+
+  const vaultGridEl = document.getElementById("vaultGrid");
+  if (vaultGridEl) {
+    vaultGridEl.addEventListener("click", (e) => {
+      const addBtn = e.target.closest("[data-add-id]");
+      if (addBtn) {
+        addToCart(addBtn.dataset.addId);
+        renderVault();
+        return;
+      }
+      const qv = e.target.closest("[data-quick-view]");
+      if (qv) {
+        openQuickView(qv.dataset.quickView);
+      }
+    });
+  }
 
   document.getElementById("productGrid").addEventListener("click", (e) => {
     const addBtn = e.target.closest("[data-add-id]");
@@ -1026,6 +1194,7 @@
 
       state.cart = [];
       saveCart();
+      renderVault();
       renderProducts();
       renderCart();
       form.reset();
@@ -1199,7 +1368,25 @@
     });
   });
 
+  document.querySelectorAll("[data-social]").forEach((btn) => {
+    const net = btn.dataset.social;
+    const links = (window.STORE_CONFIG && window.STORE_CONFIG.social) || {};
+    if (links[net]) {
+      btn.href = links[net];
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+    } else {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(state.lang === "es"
+          ? "¡Próximamente! Muy pronto estaremos activos en esta red."
+          : "Coming soon! Follow link will be live shortly.");
+      });
+    }
+  });
+
   setupHoloTilt();
   applyTranslations();
+  startAnnouncementRotation();
   loadLiveCatalog();
 })();
