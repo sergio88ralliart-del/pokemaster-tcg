@@ -1502,7 +1502,96 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  function setupRoamingGengar() {
+    const ghost = document.getElementById("roamingGengar");
+    const msgEl = document.getElementById("gengarMsg");
+    if (!ghost) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let curX = Math.max(24, window.innerWidth - 110);
+    let curY = Math.max(120, window.innerHeight * 0.68);
+    let timer = null;
+    let msgTimer = null;
+
+    function pickNextSpot(preferOpposite) {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const padX = vw < 640 ? 12 : 24;
+      const spriteSize = vw < 640 ? 46 : 64;
+      const maxX = Math.max(padX, vw - spriteSize - padX);
+      const minY = 96;
+      const maxY = Math.max(minY, vh - spriteSize - 26);
+
+      // Roam across edges/corners so he stays playful without covering central content
+      let nextX;
+      if (preferOpposite) {
+        nextX = curX > vw / 2
+          ? padX + Math.random() * Math.max(20, vw * 0.22)
+          : maxX - Math.random() * Math.max(20, vw * 0.22);
+      } else {
+        const edgeRoll = Math.random();
+        if (edgeRoll < 0.42) {
+          nextX = padX + Math.random() * Math.max(20, vw * 0.16);
+        } else if (edgeRoll < 0.84) {
+          nextX = maxX - Math.random() * Math.max(20, vw * 0.16);
+        } else {
+          nextX = padX + Math.random() * (maxX - padX);
+        }
+      }
+      const nextY = minY + Math.random() * (maxY - minY);
+      return { x: Math.round(nextX), y: Math.round(nextY) };
+    }
+
+    function moveTo(pos, isDash) {
+      ghost.classList.toggle("is-dash", Boolean(isDash));
+      ghost.classList.toggle("face-left", pos.x < curX);
+      ghost.classList.toggle("is-phasing", !isDash && Math.random() < 0.35);
+      curX = pos.x;
+      curY = pos.y;
+      ghost.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+    }
+
+    function scheduleNext(delayMs) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!document.hidden) {
+          moveTo(pickNextSpot(false), false);
+        }
+        scheduleNext(4600 + Math.random() * 2600);
+      }, delayMs);
+    }
+
+    // Cheeky click/tap Easter egg!
+    ghost.addEventListener("click", () => {
+      const list = state.lang === "es"
+        ? ["¡Buuu!", "¡Hehe!", "👻", "¡Atrápame!", "¡Sombra!"]
+        : ["Boo!", "Hehe!", "👻", "Catch me!", "Spooky!"];
+      if (msgEl) msgEl.textContent = list[Math.floor(Math.random() * list.length)];
+      ghost.classList.add("show-msg");
+      if (msgTimer) clearTimeout(msgTimer);
+      msgTimer = setTimeout(() => ghost.classList.remove("show-msg"), 1400);
+      moveTo(pickNextSpot(true), true);
+      scheduleNext(4200);
+    });
+
+    // Place initially and start drifting shortly after load
+    ghost.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+    setTimeout(() => {
+      moveTo(pickNextSpot(true), false);
+      scheduleNext(5200);
+    }, 1500);
+
+    window.addEventListener("resize", () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      curX = Math.min(curX, Math.max(16, vw - 72));
+      curY = Math.min(Math.max(96, curY), Math.max(96, vh - 72));
+      ghost.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+    });
+  }
+
   setupAmbientBackground();
+  setupRoamingGengar();
   setupHoloTilt();
   applyTranslations();
   startAnnouncementRotation();
