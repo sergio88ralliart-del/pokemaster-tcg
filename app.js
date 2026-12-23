@@ -1385,6 +1385,124 @@
     }
   });
 
+  function setupAmbientBackground() {
+    const canvas = document.getElementById("bgAmbientCanvas");
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let particles = [];
+    let rafId = null;
+
+    const COLORS = [
+      { r: 251, g: 191, b: 36 },  // Gold
+      { r: 253, g: 230, b: 138 }, // Soft warm gold
+      { r: 56, g: 189, b: 248 },  // Cyan
+      { r: 192, g: 132, b: 252 }, // Subtle mystic violet
+      { r: 248, g: 250, b: 252 }  // Diamond white
+    ];
+
+    function makeParticle(randomY) {
+      const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const isSparkle = Math.random() < 0.28;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + Math.random() * 60,
+        size: isSparkle ? (3.5 + Math.random() * 5.2) : (1.1 + Math.random() * 2.4),
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -(0.16 + Math.random() * 0.42),
+        alphaBase: isSparkle ? (0.28 + Math.random() * 0.45) : (0.16 + Math.random() * 0.34),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.012 + Math.random() * 0.022,
+        isSparkle,
+        color: c
+      };
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = width < 640 ? 28 : 62;
+      particles = Array.from({ length: count }, () => makeParticle(true));
+    }
+
+    function drawSparkle(x, y, r, rgba) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = rgba;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r * 0.48, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r * 0.48, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += p.speed;
+
+        if (p.y < -30 || p.x < -30 || p.x > width + 30) {
+          particles[i] = makeParticle(false);
+          continue;
+        }
+
+        const twinkle = 0.45 + 0.55 * Math.sin(p.phase);
+        const alpha = p.alphaBase * twinkle;
+        const { r, g, b } = p.color;
+
+        if (p.isSparkle) {
+          // Soft outer halo + crisp 4-point crystal star
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 2.2);
+          grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${(alpha * 0.45).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          drawSparkle(p.x, p.y, p.size, `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`);
+        } else {
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+    rafId = requestAnimationFrame(frame);
+  }
+
+  setupAmbientBackground();
   setupHoloTilt();
   applyTranslations();
   startAnnouncementRotation();
