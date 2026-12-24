@@ -679,50 +679,6 @@
   <!-- Toast Container -->
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Roaming Mini Gengar Mascot -->
-  <button type="button" class="roaming-gengar" id="roamingGengar" aria-label="Playful ghost mascot — tap to teleport!" title="Hehe!">
-    <span class="gengar-msg" id="gengarMsg" aria-hidden="true">Hehe!</span>
-    <span class="gengar-sprite" id="gengarSprite" aria-hidden="true">
-      <svg viewBox="0 0 80 80" width="60" height="60" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="gengarBodyGrad" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stop-color="#8b5cf6" />
-            <stop offset="55%" stop-color="#5b349e" />
-            <stop offset="100%" stop-color="#2e1859" />
-          </radialGradient>
-          <radialGradient id="gengarGlow" cx="50%" cy="55%" r="50%">
-            <stop offset="0%" stop-color="#a855f7" stop-opacity="0.5" />
-            <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <!-- Spectral shadow aura -->
-        <ellipse cx="40" cy="48" rx="34" ry="26" fill="url(#gengarGlow)" />
-        <!-- Back spikes / ears -->
-        <path d="M22 28 L16 8 L31 20 L35 12 L41 18 L46 11 L51 20 L64 8 L58 29 Z" fill="#4c2889" stroke="#1f103d" stroke-width="2" stroke-linejoin="round" />
-        <!-- Main round body + arms + feet + tail -->
-        <path d="M21 31 C13 38 11 49 14 57 C11 60 12 63 16 62 C18 65 23 65 25 63 L26 69 C28 72 34 71 34 67 L35 64 C38 65 42 65 45 64 L46 67 C46 71 52 72 54 69 L55 63 C58 65 63 64 64 61 C69 62 72 58 69 54 C71 45 67 34 59 29 C53 24 47 22 40 22 C33 22 27 25 21 31 Z" fill="url(#gengarBodyGrad)" stroke="#1a0d36" stroke-width="2.2" stroke-linejoin="round" />
-        <!-- Cheeky side arms -->
-        <path d="M18 46 C10 47 8 53 14 56" fill="#5b349e" stroke="#1a0d36" stroke-width="2" stroke-linecap="round" />
-        <path d="M62 46 C70 47 72 53 66 56" fill="#5b349e" stroke="#1a0d36" stroke-width="2" stroke-linecap="round" />
-        <!-- Glowing highlight on forehead -->
-        <ellipse cx="32" cy="30" rx="8" ry="3.2" transform="rotate(-16 32 30)" fill="#c4b5fd" opacity="0.28" />
-        <!-- Classic red mischievous eyes -->
-        <g class="gengar-eyes">
-          <path d="M25 36 L37 42 C33 46 27 45 25 39 Z" fill="#ff2a4b" stroke="#1a0d36" stroke-width="1.5" stroke-linejoin="round" />
-          <path d="M55 36 L43 42 C47 46 53 45 55 39 Z" fill="#ff2a4b" stroke="#1a0d36" stroke-width="1.5" stroke-linejoin="round" />
-          <circle cx="32" cy="40.5" r="1.4" fill="#fff1f2" />
-          <circle cx="48" cy="40.5" r="1.4" fill="#fff1f2" />
-        </g>
-        <!-- Wide iconic grinning mouth -->
-        <path d="M23 48 C30 51 50 51 57 48 C56 58 49 61 40 61 C31 61 24 58 23 48 Z" fill="#fffaf0" stroke="#1a0d36" stroke-width="1.9" stroke-linejoin="round" />
-        <path d="M29 49.6 L30 58.2 M35.5 50.4 L35.8 60.2 M41.5 50.4 L41.5 60.4 M47.5 50.1 L47 59.5 M52.5 49.2 L51.8 57" stroke="#2c1654" stroke-width="1.25" stroke-linecap="round" />
-        <path d="M25.5 54.4 C33 56.2 47 56.2 54.5 54.4" stroke="#2c1654" stroke-width="1.1" fill="none" opacity="0.55" />
-      </svg>
-    </span>
-    <span class="gengar-wisp wisp-1" aria-hidden="true"></span>
-    <span class="gengar-wisp wisp-2" aria-hidden="true"></span>
-  </button>
-
   <script src="data/products.js"></script>
   <script src="app.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
