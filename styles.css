@@ -1463,11 +1463,18 @@ code {
   filter: grayscale(0.55) brightness(0.62) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
 }
 
-.product-card-soldout:hover .product-media img {
+.product-card-comingsoon img,
+.qv-media.product-card-comingsoon img {
+  filter: brightness(0.66) saturate(0.92) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+}
+
+.product-card-soldout:hover .product-media img,
+.product-card-comingsoon:hover .product-media img {
   transform: none;
 }
 
 .product-card-soldout .btn-primary:disabled,
+.product-card-comingsoon .btn-primary:disabled,
 .qv-actions .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -1479,6 +1486,12 @@ code {
   background: rgba(244, 63, 94, 0.18);
   border: 1px solid rgba(244, 63, 94, 0.55);
   color: #fda4af;
+}
+
+.badge-comingsoon {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  color: #fde68a;
 }
 
 .soldout-overlay {
@@ -1505,8 +1518,18 @@ code {
   transform: rotate(-8deg);
 }
 
+.comingsoon-overlay span {
+  border-color: rgba(251, 191, 36, 0.88);
+  color: #fde68a;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 158, 11, 0.28);
+}
+
 .qv-soldout-pill {
   color: #fda4af;
+}
+
+.qv-comingsoon-pill {
+  color: #fde68a;
 }
 
 .card-badges {

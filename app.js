@@ -28,6 +28,7 @@
       "btn.view": "Details",
       "btn.added": "In Cart",
       "btn.soldOut": "Sold Out",
+      "btn.comingSoon": "Coming Soon",
       "catalog.kicker": "LIVE VAULT INVENTORY",
       "catalog.title": "Shop Featured Collectibles",
       "filter.all": "All",
@@ -152,6 +153,7 @@
       "btn.view": "Detalles",
       "btn.added": "En carrito",
       "btn.soldOut": "Agotado",
+      "btn.comingSoon": "Próximamente",
       "catalog.kicker": "INVENTARIO EN VIVO",
       "catalog.title": "Coleccionables Destacados",
       "filter.all": "Todo",
@@ -539,11 +541,18 @@
     select.value = state.set;
   }
 
+  function isComingSoon(p) {
+    if (!p || !p.badge) return false;
+    const en = String(p.badge.en || "").toLowerCase();
+    const es = String(p.badge.es || "").toLowerCase();
+    return en.includes("coming soon") || es.includes("próximamente") || es.includes("proximamente");
+  }
+
   function renderVault() {
     const grid = document.getElementById("vaultGrid");
     if (!grid) return;
     const grails = window.PRODUCTS
-      .filter((p) => Number(p.stock) > 0)
+      .filter((p) => Number(p.stock) > 0 && !isComingSoon(p))
       .slice()
       .sort((a, b) => b.price - a.price)
       .slice(0, 3);
@@ -764,25 +773,33 @@
     }
 
     grid.innerHTML = items.map((p) => {
-      const soldOut = Number(p.stock) <= 0;
+      const comingSoon = isComingSoon(p);
+      const soldOut = !comingSoon && Number(p.stock) <= 0;
       const inCart = state.cart.find((c) => c.id === p.id);
-      const maxReached = !soldOut && inCart && (p.isOneOfOne || inCart.qty >= p.stock);
-      const btnDisabled = soldOut || maxReached;
-      const stockLabel = soldOut
-        ? t("btn.soldOut")
-        : (p.isOneOfOne ? "1 of 1" : (state.lang === "es" ? `${p.stock} disp.` : `${p.stock} left`));
-      const btnLabel = soldOut
-        ? t("btn.soldOut")
-        : (maxReached ? t("btn.added") : t("btn.add"));
+      const maxReached = !comingSoon && !soldOut && inCart && (p.isOneOfOne || inCart.qty >= p.stock);
+      const btnDisabled = comingSoon || soldOut || maxReached;
+      const stockLabel = comingSoon
+        ? t("btn.comingSoon")
+        : (soldOut
+          ? t("btn.soldOut")
+          : (p.isOneOfOne ? "1 of 1" : (state.lang === "es" ? `${p.stock} disp.` : `${p.stock} left`)));
+      const btnLabel = comingSoon
+        ? t("btn.comingSoon")
+        : (soldOut ? t("btn.soldOut") : (maxReached ? t("btn.added") : t("btn.add")));
+      const stateClass = comingSoon ? " product-card-comingsoon" : (soldOut ? " product-card-soldout" : "");
+      const stockBadgeClass = comingSoon ? "badge-comingsoon" : (soldOut ? "badge-soldout" : "badge-stock");
+      const overlayHtml = comingSoon
+        ? `<div class="soldout-overlay comingsoon-overlay"><span>${t("btn.comingSoon")}</span></div>`
+        : (soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : "");
 
       return `
-        <article class="product-card${soldOut ? " product-card-soldout" : ""}">
+        <article class="product-card${stateClass}">
           <div class="product-media" data-quick-view="${p.id}" role="button" tabindex="0" aria-label="View ${p.title[state.lang]}">
             <div class="card-badges">
               <span class="badge badge-grade">${p.badge[state.lang]}</span>
-              <span class="badge ${soldOut ? "badge-soldout" : "badge-stock"}">${stockLabel}</span>
+              <span class="badge ${stockBadgeClass}">${stockLabel}</span>
             </div>
-            ${soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : ""}
+            ${overlayHtml}
             <img src="${p.image}" alt="${p.title[state.lang]}" loading="lazy" />
           </div>
           <div class="product-body">
@@ -810,6 +827,10 @@
   function addToCart(id) {
     const product = getProduct(id);
     if (!product) return;
+    if (isComingSoon(product)) {
+      showToast(state.lang === "es" ? "Este producto estará disponible próximamente." : "This item is coming soon.");
+      return;
+    }
     if (Number(product.stock) <= 0) {
       showToast(state.lang === "es" ? "Este artículo ya está agotado." : "This item is sold out.");
       return;
@@ -969,22 +990,28 @@
       }
     ];
 
-    const soldOut = Number(p.stock) <= 0;
-    const stockBadge = soldOut
-      ? (L === "es" ? "AGOTADO" : "SOLD OUT")
-      : (p.isOneOfOne ? "1 OF 1" : `${p.stock} IN STOCK`);
-    const qvAddLabel = soldOut
-      ? t("btn.soldOut")
-      : (locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart"));
+    const comingSoon = isComingSoon(p);
+    const soldOut = !comingSoon && Number(p.stock) <= 0;
+    const stockBadge = comingSoon
+      ? (L === "es" ? "PRÓXIMAMENTE" : "COMING SOON")
+      : (soldOut ? (L === "es" ? "AGOTADO" : "SOLD OUT") : (p.isOneOfOne ? "1 OF 1" : `${p.stock} IN STOCK`));
+    const qvAddLabel = comingSoon
+      ? t("btn.comingSoon")
+      : (soldOut ? t("btn.soldOut") : (locked ? t("btn.added") : (L === "es" ? "Agregar al Carrito" : "Add to Vault Cart")));
+    const qvMediaCls = comingSoon ? " product-card-comingsoon" : (soldOut ? " product-card-soldout" : "");
+    const qvOverlay = comingSoon
+      ? `<div class="soldout-overlay comingsoon-overlay"><span>${t("btn.comingSoon")}</span></div>`
+      : (soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : "");
+    const qvPillCls = comingSoon ? " qv-comingsoon-pill" : (soldOut ? " qv-soldout-pill" : "");
 
     document.getElementById("productModalContent").innerHTML = `
       <div class="qv-grid">
-        <div class="qv-media${soldOut ? " product-card-soldout" : ""}">
-          ${soldOut ? `<div class="soldout-overlay"><span>${t("btn.soldOut")}</span></div>` : ""}
+        <div class="qv-media${qvMediaCls}">
+          ${qvOverlay}
           <img src="${p.image}" alt="${p.title[L]}" />
         </div>
         <div class="qv-details">
-          <span class="eyebrow-mini${soldOut ? " qv-soldout-pill" : ""}">${p.badge[L]} • ${stockBadge}</span>
+          <span class="eyebrow-mini${qvPillCls}">${p.badge[L]} • ${stockBadge}</span>
           <h2 id="modalProductTitle">${p.title[L]}</h2>
           <p class="product-sub">${p.subtitle[L]}</p>
           <p class="qv-desc">${p.description[L]}</p>
@@ -999,11 +1026,11 @@
               ${p.compareAtPrice ? `<span class="price-compare">${formatUSD(p.compareAtPrice)}</span>` : ""}
             </div>
             <div class="qv-actions">
-              <button type="button" class="btn btn-primary" id="qvAddBtn" ${soldOut || locked ? "disabled" : ""}>
+              <button type="button" class="btn btn-primary" id="qvAddBtn" ${comingSoon || soldOut || locked ? "disabled" : ""}>
                 ${qvAddLabel}
               </button>
-              <button type="button" class="btn btn-secondary" id="qvReserveBtn" ${soldOut ? "disabled" : ""}>
-                ${soldOut ? t("btn.soldOut") : (L === "es" ? "Reservar 24 hrs" : "Reserve (24h Hold)")}
+              <button type="button" class="btn btn-secondary" id="qvReserveBtn" ${comingSoon || soldOut ? "disabled" : ""}>
+                ${comingSoon ? t("btn.comingSoon") : (soldOut ? t("btn.soldOut") : (L === "es" ? "Reservar 24 hrs" : "Reserve (24h Hold)"))}
               </button>
             </div>
           </div>
@@ -1013,13 +1040,13 @@
 
     document.getElementById("productModalBackdrop").hidden = false;
     document.getElementById("qvAddBtn").addEventListener("click", () => {
-      if (soldOut) return;
+      if (comingSoon || soldOut) return;
       addToCart(p.id);
       document.getElementById("productModalBackdrop").hidden = true;
       openCart();
     });
     document.getElementById("qvReserveBtn").addEventListener("click", () => {
-      if (soldOut) return;
+      if (comingSoon || soldOut) return;
       if (!locked) addToCart(p.id);
       document.getElementById("productModalBackdrop").hidden = true;
       openCheckout();
