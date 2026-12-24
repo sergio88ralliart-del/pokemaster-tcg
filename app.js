@@ -3,6 +3,7 @@
     en: {
       announcement: "Free Insured USPS Shipping on US Orders $150+ • Ships Within 24–48 Hrs • 100% Authentic Guaranteed",
       "nav.vault": "✦ The Vault",
+      "nav.sets": "Sets",
       "nav.inventory": "Inventory",
       "nav.standards": "Protection",
       "nav.sell": "Sell / Trade",
@@ -30,11 +31,14 @@
       "catalog.kicker": "LIVE VAULT INVENTORY",
       "catalog.title": "Shop Featured Collectibles",
       "filter.all": "All",
+      "filter.sets": "Sets",
       "filter.slabs": "Graded Slabs",
       "filter.raw": "Raw Singles",
       "filter.sealed": "Sealed Boxes",
       "filter.bundles": "Vault Bundles",
       "filter.allSets": "All Sets",
+      "sets.back": "← All Sets",
+      "sets.searchPlaceholder": "Search sets...",
       "search.placeholder": "Search card, set, grade...",
       "sort.featured": "Sort: Featured",
       "sort.priceAsc": "Price: Low to High",
@@ -123,6 +127,7 @@
     es: {
       announcement: "Envío USPS asegurado GRATIS en EE. UU. desde $150+ • Despacho en 24–48 hrs • 100% Autenticidad Garantizada",
       "nav.vault": "✦ The Vault",
+      "nav.sets": "Sets",
       "nav.inventory": "Inventario",
       "nav.standards": "Protección",
       "nav.sell": "Vender / Trade",
@@ -150,11 +155,14 @@
       "catalog.kicker": "INVENTARIO EN VIVO",
       "catalog.title": "Coleccionables Destacados",
       "filter.all": "Todo",
+      "filter.sets": "Sets",
       "filter.slabs": "Slabs Graduados",
       "filter.raw": "Cartas Sueltas",
       "filter.sealed": "Cajas Selladas",
       "filter.bundles": "Bundles Vault",
       "filter.allSets": "Todos los Sets",
+      "sets.back": "← Todos los Sets",
+      "sets.searchPlaceholder": "Buscar set...",
       "search.placeholder": "Buscar carta, set, grado...",
       "sort.featured": "Orden: Destacados",
       "sort.priceAsc": "Precio: Menor a Mayor",
@@ -622,7 +630,124 @@
     return list;
   }
 
+  function syncSetControls() {
+    const isSetsView = state.category === "sets";
+    const setsGrid = document.getElementById("setsGrid");
+    const productGrid = document.getElementById("productGrid");
+    const setSelect = document.getElementById("setFilterSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const searchInput = document.getElementById("searchInput");
+    const activeSetBar = document.getElementById("activeSetBar");
+    const activeSetLabel = document.getElementById("activeSetLabel");
+
+    if (setsGrid) setsGrid.hidden = !isSetsView;
+    if (productGrid) productGrid.hidden = isSetsView;
+    if (setSelect) setSelect.hidden = isSetsView;
+    if (sortSelect) sortSelect.hidden = isSetsView;
+    if (searchInput) {
+      searchInput.placeholder = isSetsView ? t("sets.searchPlaceholder") : t("search.placeholder");
+    }
+    if (activeSetBar && activeSetLabel) {
+      const showBack = !isSetsView && state.set !== "all";
+      activeSetBar.hidden = !showBack;
+      if (showBack) {
+        activeSetLabel.textContent = state.lang === "es"
+          ? `Set: ${state.set}`
+          : `Set: ${state.set}`;
+      }
+    }
+    document.querySelectorAll(".filter-pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.category === state.category);
+    });
+  }
+
+  function renderSetsGrid() {
+    const grid = document.getElementById("setsGrid");
+    const countEl = document.getElementById("catalogCount");
+    if (!grid) return;
+
+    const map = {};
+    window.PRODUCTS.forEach((p) => {
+      const name = p.set || (state.lang === "es" ? "Otros" : "Other");
+      if (!map[name]) {
+        map[name] = {
+          name,
+          count: 0,
+          inStock: 0,
+          minPrice: Infinity,
+          cover: p.image,
+          coverPrice: -1,
+          cats: new Set()
+        };
+      }
+      const entry = map[name];
+      entry.count += 1;
+      if (Number(p.stock) > 0) entry.inStock += 1;
+      if (p.price < entry.minPrice) entry.minPrice = p.price;
+      if (p.price > entry.coverPrice) {
+        entry.coverPrice = p.price;
+        entry.cover = p.image;
+      }
+      entry.cats.add(p.category);
+    });
+
+    const q = state.search.trim().toLowerCase();
+    const sets = Object.values(map)
+      .filter((s) => !q || s.name.toLowerCase().includes(q))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+    if (countEl) {
+      countEl.textContent = state.lang === "es"
+        ? `${sets.length} set${sets.length === 1 ? "" : "s"} disponible${sets.length === 1 ? "" : "s"}`
+        : `${sets.length} set${sets.length === 1 ? "" : "s"} available`;
+    }
+
+    if (!sets.length) {
+      grid.innerHTML = `<div class="empty-state">${state.lang === "es"
+        ? "No encontramos sets con esa búsqueda."
+        : "No sets match your search."}</div>`;
+      return;
+    }
+
+    const catNames = state.lang === "es"
+      ? { slabs: "Slabs", raw: "Singles", sealed: "Sellado", bundles: "Bundles" }
+      : { slabs: "Slabs", raw: "Singles", sealed: "Sealed", bundles: "Bundles" };
+
+    grid.innerHTML = sets.map((s) => {
+      const catsLabel = Array.from(s.cats).map((c) => catNames[c] || c).join(" • ");
+      const itemsLbl = state.lang === "es"
+        ? `${s.count} artículo${s.count === 1 ? "" : "s"}`
+        : `${s.count} item${s.count === 1 ? "" : "s"}`;
+      const stockLbl = s.inStock > 0
+        ? (state.lang === "es" ? `${s.inStock} disp.` : `${s.inStock} in stock`)
+        : (state.lang === "es" ? "Agotado" : "Sold Out");
+      const fromLbl = state.lang === "es" ? `Desde ${formatUSD(s.minPrice)}` : `From ${formatUSD(s.minPrice)}`;
+      const safeName = s.name.replace(/"/g, "&quot;");
+      return `
+        <button type="button" class="set-tile" data-select-set="${safeName}">
+          <div class="set-tile-media">
+            <span class="set-tile-count">${itemsLbl}</span>
+            <img src="${s.cover}" alt="${safeName}" loading="lazy" />
+          </div>
+          <div class="set-tile-body">
+            <h3>${s.name}</h3>
+            <span class="set-tile-cats">${catsLabel}</span>
+            <div class="set-tile-meta">
+              <span class="set-tile-from mono">${fromLbl}</span>
+              <span class="set-tile-stock ${s.inStock > 0 ? "is-in" : "is-out"}">${stockLbl}</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
+
   function renderProducts() {
+    syncSetControls();
+    if (state.category === "sets") {
+      renderSetsGrid();
+      return;
+    }
     const grid = document.getElementById("productGrid");
     const countEl = document.getElementById("catalogCount");
     const items = getFilteredProducts();
@@ -1005,13 +1130,59 @@
     });
   });
 
+  document.querySelectorAll("[data-open-sets]").forEach((link) => {
+    link.addEventListener("click", () => {
+      state.category = "sets";
+      state.set = "all";
+      state.search = "";
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      renderProducts();
+    });
+  });
+
   document.querySelectorAll(".filter-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       state.category = pill.dataset.category;
+      if (state.category === "sets") {
+        state.set = "all";
+      }
       document.querySelectorAll(".filter-pill").forEach((p) => p.classList.toggle("active", p === pill));
       renderProducts();
     });
   });
+
+  const setsGridEl = document.getElementById("setsGrid");
+  if (setsGridEl) {
+    setsGridEl.addEventListener("click", (e) => {
+      const tile = e.target.closest("[data-select-set]");
+      if (!tile) return;
+      state.set = tile.dataset.selectSet;
+      state.category = "all";
+      state.search = "";
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      const sel = document.getElementById("setFilterSelect");
+      if (sel) sel.value = state.set;
+      renderProducts();
+      const inv = document.getElementById("inventory");
+      if (inv) inv.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  const backToSetsBtn = document.getElementById("backToSetsBtn");
+  if (backToSetsBtn) {
+    backToSetsBtn.addEventListener("click", () => {
+      state.category = "sets";
+      state.set = "all";
+      state.search = "";
+      const si = document.getElementById("searchInput");
+      if (si) si.value = "";
+      const sel = document.getElementById("setFilterSelect");
+      if (sel) sel.value = "all";
+      renderProducts();
+    });
+  }
 
   document.querySelectorAll("[data-jump-category]").forEach((link) => {
     link.addEventListener("click", () => {

@@ -47,6 +47,7 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <a href="#vault" class="nav-vault-pill" data-i18n="nav.vault">✦ The Vault</a>
+        <a href="#inventory" data-open-sets data-i18n="nav.sets">Sets</a>
         <a href="#inventory" data-i18n="nav.inventory">Inventory</a>
         <a href="#standards" data-i18n="nav.standards">Protection</a>
         <a href="#sell-trade" data-i18n="nav.sell">Sell / Trade</a>
@@ -77,6 +78,7 @@
 
     <div class="mobile-nav" id="mobileNav">
       <a href="#vault" data-i18n="nav.vault">✦ The Vault</a>
+      <a href="#inventory" data-open-sets data-i18n="nav.sets">Sets</a>
       <a href="#inventory" data-i18n="nav.inventory">Inventory</a>
       <a href="#standards" data-i18n="nav.standards">Protection</a>
       <a href="#sell-trade" data-i18n="nav.sell">Sell / Trade</a>
@@ -189,6 +191,7 @@
         <div class="toolbar">
           <div class="filter-pills" role="tablist" aria-label="Product categories">
             <button type="button" class="filter-pill active" data-category="all" data-i18n="filter.all">All</button>
+            <button type="button" class="filter-pill" data-category="sets" data-i18n="filter.sets">Sets</button>
             <button type="button" class="filter-pill" data-category="slabs" data-i18n="filter.slabs">Graded Slabs</button>
             <button type="button" class="filter-pill" data-category="raw" data-i18n="filter.raw">Raw Singles</button>
             <button type="button" class="filter-pill" data-category="sealed" data-i18n="filter.sealed">Sealed Boxes</button>
@@ -214,6 +217,15 @@
               <option value="price-desc" data-i18n="sort.priceDesc">Price: High to Low</option>
             </select>
           </div>
+        </div>
+
+        <div class="active-set-bar" id="activeSetBar" hidden>
+          <button type="button" class="btn btn-secondary btn-sm" id="backToSetsBtn" data-i18n="sets.back">← All Sets</button>
+          <span class="active-set-label" id="activeSetLabel"></span>
+        </div>
+
+        <div class="sets-grid" id="setsGrid" aria-live="polite" hidden>
+          <!-- Populated dynamically by app.js -->
         </div>
 
         <div class="product-grid" id="productGrid" aria-live="polite">
