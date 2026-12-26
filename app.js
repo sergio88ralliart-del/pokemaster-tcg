@@ -1571,8 +1571,10 @@
   document.querySelectorAll("[data-social]").forEach((btn) => {
     const net = btn.dataset.social;
     const links = (window.STORE_CONFIG && window.STORE_CONFIG.social) || {};
-    if (links[net]) {
-      btn.href = links[net];
+    const directHref = btn.getAttribute("href");
+    const url = links[net] || (directHref && directHref !== "#" ? directHref : "");
+    if (url) {
+      btn.href = url;
       btn.target = "_blank";
       btn.rel = "noopener noreferrer";
     } else {
