@@ -365,9 +365,30 @@
             </label>
           </div>
           <label>
-            <span data-i18n="sell.notes">Collectr Portfolio / Photo Link / Asking Price (optional)</span>
+            <span data-i18n="sell.notes">Collectr Portfolio / Asking Price (optional)</span>
             <input type="text" name="notes" data-i18n-placeholder="sell.notesPlaceholder" placeholder="app.getcollectr.com/... • $250" />
           </label>
+          <div class="quote-upload-group">
+            <span class="quote-upload-label" data-i18n="sell.photos">Product Photos (Optional • up to 4)</span>
+            <label class="quote-upload-zone" id="quoteUploadZone" for="quotePhotosInput">
+              <input
+                type="file"
+                id="quotePhotosInput"
+                name="photos"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                multiple
+                class="sr-only"
+              />
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <strong data-i18n="sell.photosCta">Tap to upload or drag photos here</strong>
+              <span data-i18n="sell.photosHint">Front, back &amp; corners • JPG, PNG, WEBP, HEIC (max 8 MB each)</span>
+            </label>
+            <div class="quote-photo-previews" id="quotePhotoPreviews" hidden></div>
+            <span class="quote-photo-count" id="quotePhotoCount"></span>
+          </div>
           <button type="submit" class="btn btn-primary btn-block" data-i18n="sell.submit">Submit Quote Request</button>
           <p class="form-feedback" id="buylistFeedback" role="status"></p>
         </form>

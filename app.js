@@ -71,8 +71,11 @@
       "sell.type": "Preference",
       "sell.optTrade": "Trade Credit (85%)",
       "sell.optCash": "Cash Payout (75%)",
-      "sell.notes": "Collectr Portfolio / Photo Link / Asking Price (optional)",
+      "sell.notes": "Collectr Portfolio / Asking Price (optional)",
       "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
+      "sell.photos": "Product Photos (Optional • up to 4)",
+      "sell.photosCta": "Tap to upload or drag photos here",
+      "sell.photosHint": "Front, back & corners • JPG, PNG, WEBP, HEIC (max 8 MB each)",
       "sell.submit": "Submit Quote Request",
       "reviews.kicker": "VERIFIED GOOGLE REVIEWS",
       "reviews.title": "Trusted by Fellow Collectors",
@@ -197,8 +200,11 @@
       "sell.type": "Preferencia",
       "sell.optTrade": "Crédito en Tienda (85%)",
       "sell.optCash": "Pago en Efectivo (75%)",
-      "sell.notes": "Link de Collectr / Fotos / Precio esperado (opcional)",
+      "sell.notes": "Link de Collectr / Precio esperado (opcional)",
       "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
+      "sell.photos": "Fotos del producto (Opcional • hasta 4)",
+      "sell.photosCta": "Toca para subir o arrastra tus fotos aquí",
+      "sell.photosHint": "Frente, reverso y esquinas • JPG, PNG, WEBP, HEIC (máx. 8 MB c/u)",
       "sell.submit": "Enviar Solicitud",
       "reviews.kicker": "RESEÑAS VERIFICADAS EN GOOGLE",
       "reviews.title": "La confianza de otros coleccionistas",
@@ -1447,6 +1453,205 @@
     return data;
   }
 
+  const MAX_QUOTE_PHOTOS = 4;
+  const MAX_QUOTE_PHOTO_BYTES = 8 * 1024 * 1024;
+  const ALLOWED_QUOTE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+  let quoteSelectedFiles = [];
+  let quotePreviewUrls = [];
+
+  const quotePhotosInput = document.getElementById("quotePhotosInput");
+  const quoteUploadZone = document.getElementById("quoteUploadZone");
+  const quotePhotoPreviews = document.getElementById("quotePhotoPreviews");
+  const quotePhotoCount = document.getElementById("quotePhotoCount");
+
+  function clearQuotePreviewUrls() {
+    quotePreviewUrls.forEach((url) => URL.revokeObjectURL(url));
+    quotePreviewUrls = [];
+  }
+
+  function renderQuotePreviews() {
+    if (!quotePhotoPreviews || !quotePhotoCount) return;
+    clearQuotePreviewUrls();
+    quotePhotoPreviews.innerHTML = "";
+
+    if (!quoteSelectedFiles.length) {
+      quotePhotoPreviews.hidden = true;
+      quotePhotoCount.textContent = "";
+      return;
+    }
+
+    quotePhotoPreviews.hidden = false;
+    quoteSelectedFiles.forEach((file, idx) => {
+      const url = URL.createObjectURL(file);
+      quotePreviewUrls.push(url);
+      const thumb = document.createElement("div");
+      thumb.className = "quote-photo-thumb";
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = file.name || `Photo ${idx + 1}`;
+      const rmBtn = document.createElement("button");
+      rmBtn.type = "button";
+      rmBtn.className = "quote-photo-remove";
+      rmBtn.setAttribute("aria-label", state.lang === "es" ? "Quitar foto" : "Remove photo");
+      rmBtn.textContent = "×";
+      rmBtn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        quoteSelectedFiles.splice(idx, 1);
+        renderQuotePreviews();
+      });
+      thumb.appendChild(img);
+      thumb.appendChild(rmBtn);
+      quotePhotoPreviews.appendChild(thumb);
+    });
+
+    quotePhotoCount.textContent = state.lang === "es"
+      ? `${quoteSelectedFiles.length}/${MAX_QUOTE_PHOTOS} fotos listas`
+      : `${quoteSelectedFiles.length}/${MAX_QUOTE_PHOTOS} photos ready`;
+  }
+
+  function addQuoteFiles(fileList) {
+    const fb = document.getElementById("buylistFeedback");
+    const incoming = Array.from(fileList || []);
+    let rejected = "";
+
+    for (const file of incoming) {
+      if (quoteSelectedFiles.length >= MAX_QUOTE_PHOTOS) {
+        rejected = state.lang === "es"
+          ? `Máximo ${MAX_QUOTE_PHOTOS} fotos por cotización.`
+          : `Maximum ${MAX_QUOTE_PHOTOS} photos per quote.`;
+        break;
+      }
+      const lowerName = (file.name || "").toLowerCase();
+      const validExt = /\.(jpe?g|png|webp|heic|heif)$/.test(lowerName);
+      if (!ALLOWED_QUOTE_TYPES.includes(file.type) && !validExt) {
+        rejected = state.lang === "es"
+          ? "Solo se permiten imágenes (JPG, PNG, WEBP o HEIC)."
+          : "Only image files are allowed (JPG, PNG, WEBP, or HEIC).";
+        continue;
+      }
+      if (file.size > MAX_QUOTE_PHOTO_BYTES) {
+        rejected = state.lang === "es"
+          ? `"${file.name}" supera el límite de 8 MB.`
+          : `"${file.name}" exceeds the 8 MB limit.`;
+        continue;
+      }
+      quoteSelectedFiles.push(file);
+    }
+
+    if (fb) {
+      if (rejected) {
+        fb.classList.add("error");
+        fb.textContent = rejected;
+      } else {
+        fb.classList.remove("error");
+        fb.textContent = "";
+      }
+    }
+    if (quotePhotosInput) quotePhotosInput.value = "";
+    renderQuotePreviews();
+  }
+
+  if (quotePhotosInput) {
+    quotePhotosInput.addEventListener("change", () => addQuoteFiles(quotePhotosInput.files));
+  }
+
+  if (quoteUploadZone) {
+    ["dragenter", "dragover"].forEach((evt) => {
+      quoteUploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        quoteUploadZone.classList.add("is-dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach((evt) => {
+      quoteUploadZone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        quoteUploadZone.classList.remove("is-dragover");
+      });
+    });
+    quoteUploadZone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files) {
+        addQuoteFiles(e.dataTransfer.files);
+      }
+    });
+  }
+
+  async function compressQuoteImage(file) {
+    if (!file || /heic|heif/i.test(file.type) || /\.(heic|heif)$/i.test(file.name || "")) {
+      return file;
+    }
+    if (file.size < 450 * 1024) return file;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const tmpUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          const maxDim = 1600;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            const scale = maxDim / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              URL.revokeObjectURL(tmpUrl);
+              if (blob && blob.size < file.size) {
+                resolve(new File([blob], (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }));
+              } else {
+                resolve(file);
+              }
+            },
+            "image/jpeg",
+            0.84
+          );
+        } catch {
+          URL.revokeObjectURL(tmpUrl);
+          resolve(file);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(tmpUrl);
+        resolve(file);
+      };
+      img.src = tmpUrl;
+    });
+  }
+
+  async function uploadQuotePhoto(rawFile) {
+    const cfg = window.STORE_CONFIG;
+    if (!hasSupabase()) throw new Error("Storage unavailable");
+    const file = await compressQuoteImage(rawFile);
+    const mime = file.type || "image/jpeg";
+    const extMap = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif" };
+    const nameMatch = (file.name || "").toLowerCase().match(/\.(jpe?g|png|webp|heic|heif)$/);
+    const ext = extMap[mime] || (nameMatch ? nameMatch[1].replace("jpeg", "jpg") : "jpg");
+    const day = new Date().toISOString().slice(0, 10);
+    const rand = (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const objectPath = `${day}/${rand}.${ext}`;
+    const base = cfg.supabaseUrl.replace(/\/$/, "");
+    const res = await fetch(`${base}/storage/v1/object/quote-photos/${objectPath}`, {
+      method: "POST",
+      headers: {
+        apikey: cfg.supabaseAnonKey,
+        "Content-Type": mime,
+        "x-upsert": "false"
+      },
+      body: file
+    });
+    if (!res.ok) {
+      throw new Error(`Upload failed (${res.status})`);
+    }
+    return `${base}/storage/v1/object/public/quote-photos/${objectPath}`;
+  }
+
   document.getElementById("buylistForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const form = e.target;
@@ -1461,32 +1666,53 @@
     const payoutLabel = payoutValue === "trade" ? "Trade Credit (85%)" : "Cash Payout (75%)";
 
     fb.classList.remove("error");
-    fb.textContent = state.lang === "es" ? "Enviando solicitud..." : "Sending request...";
     submitBtn.disabled = true;
     const origText = submitBtn.textContent;
     submitBtn.textContent = state.lang === "es" ? "Enviando..." : "Sending...";
 
     try {
-      await submitToWeb3Forms({
-        subject: `[Pokemaster-TCG] Quote Request — ${item || "New Card"}`,
+      const uploadedUrls = [];
+      for (let i = 0; i < quoteSelectedFiles.length; i++) {
+        fb.textContent = state.lang === "es"
+          ? `Subiendo fotos (${i + 1}/${quoteSelectedFiles.length})...`
+          : `Uploading photos (${i + 1}/${quoteSelectedFiles.length})...`;
+        const url = await uploadQuotePhoto(quoteSelectedFiles[i]);
+        uploadedUrls.push(url);
+      }
+
+      fb.textContent = state.lang === "es" ? "Enviando solicitud..." : "Sending request...";
+
+      const payload = {
+        subject: `[Pokemaster-TCG] Quote Request — ${item || "New Card"}${uploadedUrls.length ? ` (${uploadedUrls.length} photos)` : ""}`,
         replyto: String(formData.get("email") || "").trim(),
         Name: String(formData.get("name") || "").trim(),
         Email: String(formData.get("email") || "").trim(),
         "Card / Sealed Item": item,
         "Condition / Grade": String(formData.get("condition") || ""),
         "Payout Preference": payoutLabel,
-        "Asking Price / Photos": String(formData.get("notes") || "N/A").trim() || "N/A"
-      });
+        "Collectr / Asking Price": String(formData.get("notes") || "N/A").trim() || "N/A"
+      };
+      if (uploadedUrls.length) {
+        uploadedUrls.forEach((url, idx) => {
+          payload[`Photo ${idx + 1}`] = url;
+        });
+      }
+
+      await submitToWeb3Forms(payload);
+      const countNoteEn = uploadedUrls.length ? ` with ${uploadedUrls.length} photo${uploadedUrls.length > 1 ? "s" : ""}` : "";
+      const countNoteEs = uploadedUrls.length ? ` con ${uploadedUrls.length} foto${uploadedUrls.length > 1 ? "s" : ""}` : "";
       fb.textContent = state.lang === "es"
-        ? "✓ ¡Cotización enviada! La recibimos en supporttcg@pokemaster-tcg.com y te responderemos en 24 horas."
-        : "✓ Quote request sent! We received it at supporttcg@pokemaster-tcg.com and will reply within 24 hours.";
+        ? `✓ ¡Cotización enviada${countNoteEs}! La recibimos en supporttcg@pokemaster-tcg.com y te responderemos en 24 horas.`
+        : `✓ Quote request sent${countNoteEn}! We received it at supporttcg@pokemaster-tcg.com and will reply within 24 hours.`;
       form.reset();
+      quoteSelectedFiles = [];
+      renderQuotePreviews();
       showToast(state.lang === "es" ? "Cotización enviada" : "Quote request sent");
     } catch {
       fb.classList.add("error");
       fb.textContent = state.lang === "es"
-        ? `No se pudo enviar. Escríbenos directo a ${window.STORE_CONFIG.supportEmail}.`
-        : `Could not send right now. Email us directly at ${window.STORE_CONFIG.supportEmail}.`;
+        ? `No se pudo enviar. Verifica tus fotos o escríbenos directo a ${window.STORE_CONFIG.supportEmail}.`
+        : `Could not send right now. Please check your photos or email us directly at ${window.STORE_CONFIG.supportEmail}.`;
       showToast(state.lang === "es" ? "Error al enviar" : "Submission error");
     } finally {
       submitBtn.disabled = false;
