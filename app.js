@@ -61,7 +61,7 @@
       "sell.tier1Title": "Direct Cash Payout",
       "sell.tier1Desc": "Via Venmo or Zelle upon receipt",
       "sell.tier2Title": "Store Trade Credit",
-      "sell.tier2Desc": "Extra +10% bonus toward anything in our vault",
+      "sell.tier2Desc": "Extra +5% bonus toward anything in our vault",
       "sell.collectrNote": "Valued transparently using live <strong>Collectr</strong> &amp; real market data.",
       "sell.formTitle": "Request a Free Quote",
       "sell.name": "Your Name",
@@ -69,7 +69,7 @@
       "sell.card": "Card(s) / Sealed Item & Set",
       "sell.condition": "Condition / Grade",
       "sell.type": "Preference",
-      "sell.optTrade": "Trade Credit (85%)",
+      "sell.optTrade": "Trade Credit (80%)",
       "sell.optCash": "Cash Payout (75%)",
       "sell.notes": "Collectr Portfolio / Asking Price (optional)",
       "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
@@ -190,7 +190,7 @@
       "sell.tier1Title": "Pago en Efectivo",
       "sell.tier1Desc": "Vía Venmo o Zelle al recibir",
       "sell.tier2Title": "Crédito en Tienda",
-      "sell.tier2Desc": "Bono extra de +10% para usar en nuestro inventario",
+      "sell.tier2Desc": "Bono extra de +5% para usar en nuestro inventario",
       "sell.collectrNote": "Valuación transparente basada en datos reales de <strong>Collectr</strong> y mercado.",
       "sell.formTitle": "Solicita una Cotización Gratis",
       "sell.name": "Tu Nombre",
@@ -198,7 +198,7 @@
       "sell.card": "Carta(s) / Sellado y Set",
       "sell.condition": "Condición / Grado",
       "sell.type": "Preferencia",
-      "sell.optTrade": "Crédito en Tienda (85%)",
+      "sell.optTrade": "Crédito en Tienda (80%)",
       "sell.optCash": "Pago en Efectivo (75%)",
       "sell.notes": "Link de Collectr / Precio esperado (opcional)",
       "sell.notesPlaceholder": "app.getcollectr.com/... • $250",
@@ -1663,7 +1663,7 @@
 
     const item = String(formData.get("item") || "").trim();
     const payoutValue = formData.get("payoutType");
-    const payoutLabel = payoutValue === "trade" ? "Trade Credit (85%)" : "Cash Payout (75%)";
+    const payoutLabel = payoutValue === "trade" ? "Trade Credit (80%)" : "Cash Payout (75%)";
 
     fb.classList.remove("error");
     submitBtn.disabled = true;
